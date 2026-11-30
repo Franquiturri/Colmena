@@ -401,18 +401,23 @@
     #about {
       background: var(--black);
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 6rem;
       align-items: center;
     }
     .about-statement {
       font-family: 'Space Mono', monospace;
-      font-size: clamp(28px, calc(4.9vw - 10px), 110px); /* "CONECTAMOS MARCAS" entra en una línea */
+      font-size: clamp(28px, calc(4.9vw - 3px), 120px); /* llega hasta casi los recuadros */
       font-weight: 700;
       line-height: 1.05;
       letter-spacing: -0.02em;
       text-transform: uppercase;
       color: var(--off-white);
+    }
+    @media (min-width: 901px) {
+      .about-statement { white-space: nowrap; }
+      /* el título más grande no cambia el alto de la sección: ocupa el mismo alto que antes */
+      #about > .reveal:first-child { height: calc((4.9vw - 10px) * 4.2); display: flex; align-items: center; }
     }
     .about-statement .neon { color: var(--green-neon); }
     .about-statement .punto { margin-left: -0.15em; } /* acerca el punto final al texto */
