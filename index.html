@@ -416,6 +416,10 @@
     }
     @media (min-width: 901px) {
       .about-statement { white-space: nowrap; }
+      /* cada línea con su espaciado para que todas terminen a la misma altura */
+      .about-statement .l1 { letter-spacing: 0.009em; }
+      .about-statement .l2, .about-statement .l3, .about-statement .l4 { letter-spacing: 0.1315em; }
+      .about-statement .linea .punto { margin-left: -0.3015em; } /* el punto queda igual de pegado que antes */
       /* el título más grande no cambia el alto de la sección: ocupa el mismo alto que antes */
       #about > .reveal:first-child { height: calc((4.9vw - 10px) * 4.2); display: flex; align-items: center; }
     }
@@ -982,7 +986,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
   <section id="about">
     <div class="reveal">
       <p class="about-statement">
-        Conectamos marcas<br>con <span class="neon">su público</span><span class="punto">.</span><br>Todos los días<span class="punto">.</span><br>En todos lados<span class="punto">.</span>
+        <span class="linea l1">Conectamos marcas</span><br><span class="linea l2">con <span class="neon">su público</span><span class="punto">.</span></span><br><span class="linea l3">Todos los días<span class="punto">.</span></span><br><span class="linea l4">En todos lados<span class="punto">.</span></span>
       </p>
     </div>
     <div class="about-right">
