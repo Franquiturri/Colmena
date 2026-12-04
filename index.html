@@ -277,6 +277,35 @@
     .hero-sub .hero-image-wrap { flex-shrink: 0; }
     .hero-copy .hero-desc { max-width: none; }
     .hero-copy .hero-btn { justify-content: center; width: 100%; }
+
+    /* Botón con texto en loop: se desliza a la derecha, sale por el borde
+       y vuelve a entrar por la izquierda. Dos copias, cada una del ancho del botón. */
+    .hero-btn.hero-btn--loop {
+      position: relative;
+      overflow: hidden;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .hero-btn-track {
+      display: flex;
+      width: 200%;
+      flex-shrink: 0;
+      animation: heroBtnLoop 7s linear infinite;
+    }
+    .hero-btn-item {
+      width: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    @keyframes heroBtnLoop {
+      from { transform: translateX(-50%); }
+      to   { transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-btn-track { animation: none; transform: translateX(-50%); }
+    }
     .hero-desc {
       font-size: 1rem;
       line-height: 1.6;
@@ -952,11 +981,11 @@
       <p class="hero-desc">
 Estrategias full funnel que combinan performance digital, branding y presencia constante en vía pública.<br>En la pantalla y en la calle, donde sea que esté tu audiencia.
       </p>
-      <a href="#contacto" class="hero-btn">
-        Iniciá tu campaña
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
+      <a href="#contacto" class="hero-btn hero-btn--loop" aria-label="Iniciá tu campaña">
+        <span class="hero-btn-track" aria-hidden="true">
+          <span class="hero-btn-item">Iniciá tu campaña <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <span class="hero-btn-item">Iniciá tu campaña <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </span>
       </a>
       </div>
       <div class="hero-image-wrap">
