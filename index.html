@@ -279,7 +279,7 @@
     .hero-copy .hero-btn { justify-content: center; width: 100%; }
 
     /* Botón con texto en loop: se desliza a la derecha, sale por el borde
-       y vuelve a entrar por la izquierda. Dos copias, cada una del ancho del botón. */
+       y vuelve a entrar por la izquierda. Cuatro copias: dos visibles a la vez, el track mide el doble del botón. */
     .hero-btn.hero-btn--loop {
       position: relative;
       overflow: hidden;
@@ -294,11 +294,17 @@
       animation: heroBtnLoop 7s linear infinite;
     }
     .hero-btn-item {
-      width: 50%;
+      width: 25%; /* 2 copias visibles por ancho de botón */
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 1rem;
+    }
+    @media (max-width: 600px) {
+      /* Botón angosto: una copia visible por vez */
+      .hero-btn-track { width: 400%; }
+      .hero-btn-item { width: 25%; }
+      @keyframes heroBtnLoop { from { transform: translateX(-25%); } to { transform: translateX(0); } }
     }
     @keyframes heroBtnLoop {
       from { transform: translateX(-50%); }
@@ -981,6 +987,8 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       </p>
       <a href="#contacto" class="hero-btn hero-btn--loop" aria-label="Iniciá tu campaña">
         <span class="hero-btn-track" aria-hidden="true">
+          <span class="hero-btn-item">Iniciá tu campaña <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          <span class="hero-btn-item">Iniciá tu campaña <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
           <span class="hero-btn-item">Iniciá tu campaña <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
           <span class="hero-btn-item">Iniciá tu campaña <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         </span>
