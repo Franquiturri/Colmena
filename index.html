@@ -205,6 +205,7 @@
       position: relative;
       overflow: hidden;
       background: var(--black);
+      container-type: inline-size;
     }
     .hero-bg-text {
       position: absolute;
@@ -243,24 +244,29 @@
     }
     .hero-title {
       font-family: 'Space Mono', monospace;
-      font-size: clamp(32px, 5.5vw, 88px);
+      /* El título ocupa todo el ancho entre los márgenes (2.5rem por lado).
+         La línea más larga tiene 20 caracteres de Space Mono (~0.56em cada uno); después un script lo ajusta exacto. */
+      font-size: calc((100cqw - 5rem) / 11.4);
       font-weight: 700;
       line-height: 0.88;
       letter-spacing: -0.04em;
       text-transform: uppercase;
       color: var(--off-white);
-      max-width: 95vw;
+      text-align: center;
+      width: 100%;
       overflow: hidden;
     }
     .hero-title-line { display: block; overflow: hidden; }
     .hero-title-line span { display: block; transform: translateY(110%); }
-    .hero-title .accent { color: var(--green-neon); }
+    .hero-title .accent { color: var(--green-neon); display: inline; }
+    .hero-title-line > span { white-space: nowrap; }
     .hero-sub {
       margin-top: 2.5rem;
       display: flex;
       gap: 3rem;
       align-items: flex-end;
     }
+    .hero-sub .hero-btn { flex-shrink: 0; }
     .hero-desc {
       font-size: 1rem;
       line-height: 1.6;
@@ -318,15 +324,15 @@
 
     /* ── HERO IMAGE ── */
     .hero-image-wrap {
-      position: absolute;
-      right: 6vw;
-      top: 50%;
-      transform: translateY(-50%);
+      margin-left: auto;
+      margin-right: 4vw;
+      align-self: center;
+      position: relative;
       z-index: 3;
       pointer-events: none;
     }
     .hero-image-wrap img {
-      height: clamp(480px, 72vh, 820px);
+      height: clamp(160px, 30vh, 340px);
       width: auto;
       display: block;
       filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
@@ -338,8 +344,8 @@
       100% { transform: translateY(0px); }
     }
     @media (max-width: 900px) {
-      .hero-image-wrap { right: -2vw; }
-      .hero-image-wrap img { height: clamp(240px, 40vh, 420px); opacity: 0.45; }
+      .hero-image-wrap { margin-right: 0; }
+      .hero-image-wrap img { height: clamp(140px, 24vh, 240px); }
     }
     @media (max-width: 600px) {
       .hero-image-wrap { display: none; }
@@ -892,7 +898,6 @@
       .services-intro { width: 100%; }
     }
     @media (max-width: 600px) {
-      .hero-title { font-size: clamp(26px, 8vw, 48px); }
       .hero-sub { flex-direction: column; gap: 1.5rem; }
       .formatos-list { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
@@ -928,9 +933,7 @@
     <div class="hero-tag">Comunicación Única · En la Pantalla y en la Calle</div>
 
     <h1 class="hero-title">
-      <span class="hero-title-line"><span>Tu</span></span>
-      <span class="hero-title-line"><span>marca en</span></span>
-      <span class="hero-title-line"><span>la <span class="accent">mente</span></span></span>
+      <span class="hero-title-line"><span>Tu marca en la <span class="accent">mente</span></span></span>
       <span class="hero-title-line"><span>de tu cliente.</span></span>
     </h1>
 
@@ -944,10 +947,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
       </a>
-    </div>
-
-    <div class="hero-image-wrap">
-      <img src="Assets/Abejita.Colmena.Final.png" alt="Abeja Colmena" />
+      <div class="hero-image-wrap">
+        <img src="Assets/Abejita.Colmena.Final.png" alt="Abeja Colmena" />
+      </div>
     </div>
 
     <div class="hero-scroll">
@@ -1221,6 +1223,30 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
     </div>
   </footer>
 
+  <script>
+    // ── TÍTULO DEL HERO A TODO EL ANCHO ──
+    // Ajusta el tamaño para que la línea más larga llegue justo de margen a margen.
+    (function () {
+      const title = document.querySelector('.hero-title');
+      if (!title) return;
+      const lines = title.querySelectorAll('.hero-title-line > span');
+      function fit() {
+        title.style.fontSize = '';
+        const base = parseFloat(getComputedStyle(title).fontSize);
+        const avail = title.clientWidth;
+        let widest = 0;
+        lines.forEach(l => {
+          const r = document.createRange();
+          r.selectNodeContents(l);
+          widest = Math.max(widest, r.getBoundingClientRect().width);
+        });
+        if (widest > 0) title.style.fontSize = (base * avail / widest) + 'px';
+      }
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener('resize', fit);
+    })();
+  </script>
   <script>
     gsap.registerPlugin(ScrollTrigger);
 
