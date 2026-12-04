@@ -285,6 +285,7 @@
       overflow: hidden;
       padding-left: 0;
       padding-right: 0;
+      justify-content: flex-start;
     }
     .hero-btn-track {
       display: flex;
@@ -302,9 +303,6 @@
     @keyframes heroBtnLoop {
       from { transform: translateX(-50%); }
       to   { transform: translateX(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-btn-track { animation: none; transform: translateX(-50%); }
     }
     .hero-desc {
       font-size: 1rem;
