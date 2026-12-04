@@ -26,6 +26,8 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html { scroll-behavior: smooth; }
+    /* Ninguna sección puede sobresalir por los costados (evita que la página se corra) */
+    body > section, body > footer, body > div { overflow-x: clip; }
 
     body {
       font-family: 'Space Grotesk', sans-serif;
@@ -204,6 +206,7 @@
       padding: 2rem 2.5rem 4rem;
       position: relative;
       overflow: hidden;
+      overflow: clip; /* no deja que el hero se corra de costado */
       background: var(--black);
       container-type: inline-size;
     }
@@ -575,6 +578,7 @@
     #formatos {
       background: var(--black);
       padding-bottom: 0;
+      overflow-x: clip; /* el cartel no puede sobresalir y correr la página de costado */
     }
     .formatos-intro {
       display: grid;
