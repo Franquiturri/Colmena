@@ -266,7 +266,17 @@
       gap: 3rem;
       align-items: flex-end;
     }
-    .hero-sub .hero-btn { flex-shrink: 0; }
+    /* Bloque izquierdo: texto arriba, botón abajo, mismo ancho */
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      width: min(631px, 100%);
+      min-width: 0;
+    }
+    .hero-sub .hero-image-wrap { flex-shrink: 0; }
+    .hero-copy .hero-desc { max-width: none; }
+    .hero-copy .hero-btn { justify-content: center; width: 100%; }
     .hero-desc {
       font-size: 1rem;
       line-height: 1.6;
@@ -938,6 +948,7 @@
     </h1>
 
     <div class="hero-sub">
+      <div class="hero-copy">
       <p class="hero-desc">
 Estrategias full funnel que combinan performance digital, branding y presencia constante en vía pública.<br>En la pantalla y en la calle, donde sea que esté tu audiencia.
       </p>
@@ -947,6 +958,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
       </a>
+      </div>
       <div class="hero-image-wrap">
         <img src="Assets/Abejita.Colmena.Final.png" alt="Abeja Colmena" />
       </div>
