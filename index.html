@@ -274,7 +274,6 @@
       width: min(631px, 100%);
       min-width: 0;
     }
-    .hero-sub .hero-image-wrap { flex-shrink: 0; }
     .hero-copy .hero-desc { max-width: none; }
     .hero-copy .hero-btn { justify-content: center; width: 100%; }
 
@@ -365,23 +364,7 @@
       100% { transform: scaleY(1) translateY(100%); opacity: 0; }
     }
 
-    /* ── HERO IMAGE ── */
-    .hero-image-wrap {
-      margin-left: auto;
-      margin-right: 4vw;
-      align-self: center;
-      position: relative;
-      z-index: 3;
-      pointer-events: none;
-    }
-    .hero-image-wrap img {
-      height: clamp(160px, 30vh, 340px);
-      width: auto;
-      display: block;
-      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
-      animation: floatBee 4s ease-in-out infinite;
-    }
-    /* Colmena Flow: entre el botón y la abeja, sin mover la abeja */
+    /* ── HERO: COLMENA FLOW + ABEJITAS ── */
     .hero-hive {
       position: absolute;
       left: calc(min(631px, 100%) + 6rem);
@@ -392,20 +375,26 @@
       pointer-events: none;
       filter: drop-shadow(0 18px 30px rgba(0,0,0,0.45));
     }
+    /* Capa donde vuelan las abejitas (cubre todo el hero, no se puede clickear) */
+    .hero-bees {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-bee {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(26px, 2.4vw, 40px);
+      height: auto;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
+    }
     @media (max-width: 1279px) {
-      .hero-hive { display: none; }
-    }
-    @keyframes floatBee {
-      0%   { transform: translateY(0px); }
-      50%  { transform: translateY(-20px); }
-      100% { transform: translateY(0px); }
-    }
-    @media (max-width: 900px) {
-      .hero-image-wrap { margin-right: 0; }
-      .hero-image-wrap img { height: clamp(140px, 24vh, 240px); }
-    }
-    @media (max-width: 600px) {
-      .hero-image-wrap { display: none; }
+      .hero-hive, .hero-bees { display: none; }
     }
 
     /* ── TICKER ── */
@@ -1009,10 +998,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       </a>
       </div>
       <img class="hero-hive" src="Assets/Colmena-Flow.png" alt="Colmena Flow" />
-      <div class="hero-image-wrap">
-        <img src="Assets/Abejita.Colmena.Final.png" alt="Abeja Colmena" />
-      </div>
     </div>
+
+    <div class="hero-bees" aria-hidden="true"></div>
 
     <div class="hero-scroll">
       <div class="hero-scroll-line"></div>
@@ -1286,6 +1274,105 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
   </footer>
 
   <script>
+    // ── ABEJITAS VOLANDO HACIA LA PUERTITA DE LA COLMENA ──
+    // Cada abeja sale desde la derecha, sube y baja haciendo curvas
+    // y entra por la ranura de la colmena Flow. Después vuelve a salir otra.
+    (function () {
+      const hero = document.getElementById('hero');
+      const hive = document.querySelector('.hero-hive');
+      const layer = document.querySelector('.hero-bees');
+      if (!hero || !hive || !layer) return;
+
+      const DOOR = { x: 0.73, y: 0.73 };   // la puertita, en % de la imagen de la colmena
+      const COUNT = 5;
+      const rand = (a, b) => a + Math.random() * (b - a);
+
+      function catmull(p0, p1, p2, p3, t) {
+        const t2 = t * t, t3 = t2 * t;
+        const f = (a, b, c, d) => 0.5 * ((2 * b) + (-a + c) * t + (2*a - 5*b + 4*c - d) * t2 + (-a + 3*b - 3*c + d) * t3);
+        return { x: f(p0.x, p1.x, p2.x, p3.x), y: f(p0.y, p1.y, p2.y, p3.y) };
+      }
+      function pointAt(pts, u) {
+        const n = pts.length - 1;
+        const seg = Math.min(Math.floor(u * n), n - 1);
+        const t = u * n - seg;
+        const p = i => pts[Math.max(0, Math.min(n, i))];
+        return catmull(p(seg - 1), p(seg), p(seg + 1), p(seg + 2), t);
+      }
+
+      function newTrip(bee, now, firstTime) {
+        const hr = hero.getBoundingClientRect();
+        const kr = hive.getBoundingClientRect();
+        const door = {
+          x: kr.left - hr.left + kr.width * DOOR.x,
+          y: kr.top - hr.top + kr.height * DOOR.y
+        };
+        const minX = kr.right - hr.left + 120;
+        const maxX = hr.width + 40;
+        const start = { x: rand(Math.min(minX + 100, maxX), maxX), y: rand(door.y - kr.height * 1.4, door.y - 20) };
+        const pts = [start];
+        const hops = 3;
+        let up = Math.random() < 0.5 ? -1 : 1;
+        for (let i = 1; i <= hops; i++) {
+          const k = i / (hops + 1);
+          pts.push({
+            x: start.x + (door.x + 90 - start.x) * k,
+            y: start.y + (door.y - 40 - start.y) * k + up * rand(45, 110)
+          });
+          up = -up;
+        }
+        // que no vuelen por encima del título
+        const title = document.querySelector('.hero-title');
+        const topLimit = title ? title.getBoundingClientRect().bottom - hr.top + 20 : 0;
+        pts.forEach(pt => { pt.y = Math.max(topLimit, pt.y); });
+        pts.push({ x: door.x + 55, y: door.y - 18 }); // se acerca a la puerta
+        pts.push(door);                              // y entra
+        bee.pts = pts;
+        bee.dur = rand(5200, 7600);
+        bee.t0 = now + (firstTime ? rand(0, 6000) : rand(400, 2200));
+        bee.phase = rand(0, Math.PI * 2);
+      }
+
+      const bees = [];
+      for (let i = 0; i < COUNT; i++) {
+        const img = document.createElement('img');
+        img.src = 'Assets/abejita-mini.png';
+        img.alt = '';
+        img.className = 'hero-bee';
+        layer.appendChild(img);
+        bees.push({ el: img });
+      }
+
+      let started = false;
+      function frame(now) {
+        if (hive.offsetParent !== null && hive.complete) {
+          bees.forEach(b => {
+            if (!started || !b.pts) newTrip(b, now, true);
+            let u = (now - b.t0) / b.dur;
+            if (u < 0) { b.el.style.opacity = 0; return; }
+            if (u >= 1) { b.el.style.opacity = 0; newTrip(b, now, false); return; }
+            const e = u < 0.85 ? u : 0.85 + (1 - Math.pow(1 - (u - 0.85) / 0.15, 2)) * 0.15; // frena al llegar
+            const p = pointAt(b.pts, e);
+            const q = pointAt(b.pts, Math.min(1, e + 0.01));
+            const dx = q.x - p.x, dy = q.y - p.y;
+            const facingRight = dx > 0.5;
+            let tilt = Math.atan2(dy, Math.abs(dx) || 0.001) * 180 / Math.PI;
+            tilt = Math.max(-28, Math.min(28, tilt)) * (facingRight ? 1 : -1);
+            const bob = Math.sin(now / 90 + b.phase) * 2.5;
+            const scale = u > 0.88 ? 1 - (u - 0.88) / 0.12 * 0.65 : 1;
+            const op = u < 0.06 ? u / 0.06 : (u > 0.95 ? (1 - u) / 0.05 : 1);
+            const w = b.el.offsetWidth, h = b.el.offsetHeight;
+            b.el.style.opacity = op;
+            b.el.style.transform =
+              `translate3d(${p.x - w / 2}px, ${p.y - h / 2 + bob}px, 0) rotate(${tilt}deg) scale(${facingRight ? -scale : scale}, ${scale})`;
+          });
+          started = true;
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
     // ── TÍTULO DEL HERO A TODO EL ANCHO ──
     // Ajusta el tamaño para que la línea más larga llegue justo de margen a margen.
     (function () {
