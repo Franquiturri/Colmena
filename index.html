@@ -1309,7 +1309,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         };
         const minX = kr.right - hr.left + 120;
         const maxX = hr.width + 40;
-        const start = { x: rand(Math.min(minX + 100, maxX), maxX), y: rand(door.y - kr.height * 1.4, door.y - 20) };
+        const start = { x: rand(Math.min(minX + 100, maxX), maxX), y: rand(door.y - kr.height * 2, door.y - 20) };
         const pts = [start];
         const hops = 3;
         let up = Math.random() < 0.5 ? -1 : 1;
@@ -1321,9 +1321,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
           });
           up = -up;
         }
-        // que no vuelen por encima del título
-        const title = document.querySelector('.hero-title');
-        const topLimit = title ? title.getBoundingClientRect().bottom - hr.top + 20 : 0;
+        // pueden subir sobre el título, pero no hasta el menú
+        const nav = document.getElementById('navbar');
+        const topLimit = (nav ? nav.getBoundingClientRect().height : 80) + 30;
         pts.forEach(pt => { pt.y = Math.max(topLimit, pt.y); });
         pts.push({ x: door.x + 55, y: door.y - 18 }); // se acerca a la puerta
         pts.push(door);                              // y entra
