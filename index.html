@@ -949,11 +949,25 @@
     }
     @media (max-width: 600px) {
       /* En celular el contenido arranca arriba, debajo del menú, en vez de quedar pegado abajo */
-      #hero { justify-content: flex-start; padding-top: 7rem; padding-bottom: 6rem; }
+      #hero { justify-content: flex-start; padding-top: 6.5rem; padding-bottom: 6rem; }
       .hero-sub { flex-direction: column; gap: 1.5rem; }
       .formatos-list { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
-      .hero-tag { font-size: 0.55rem; max-width: 55%; }
+      /* Frase naranja arriba a la izquierda, a la altura del botón del menú */
+      #hero .hero-tag {
+        position: absolute;
+        top: 1.25rem;
+        left: 1.5rem;
+        height: var(--nav-cta-h, 45px);
+        top: var(--nav-cta-top, 1.25rem);
+        display: flex;
+        align-items: center;
+        margin: 0;
+        z-index: 101;
+        font-size: 0.55rem;
+        line-height: 1.6;
+        max-width: var(--tag-max, calc(100% - 3rem - 140px));
+      }
       .nav-cta { font-size: 0.6rem; padding: 0.5rem 0.9rem; }
     }
   </style>
@@ -1377,6 +1391,22 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
+    })();
+
+    // ── CELULAR: FRASE NARANJA ALINEADA CON EL BOTÓN DEL MENÚ ──
+    (function () {
+      const tag = document.querySelector('.hero-tag');
+      const cta = document.querySelector('.nav-cta');
+      if (!tag || !cta) return;
+      function align() {
+        const r = cta.getBoundingClientRect();
+        tag.style.setProperty('--nav-cta-top', r.top + 'px');
+        tag.style.setProperty('--nav-cta-h', r.height + 'px');
+        tag.style.setProperty('--tag-max', Math.max(120, r.left - 24 - 16) + 'px');
+      }
+      align();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+      window.addEventListener('resize', align);
     })();
 
     // ── TÍTULO DEL HERO A TODO EL ANCHO ──
