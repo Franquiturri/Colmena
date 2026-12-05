@@ -306,10 +306,10 @@
       /* Botón angosto: una copia visible por vez */
       .hero-btn-track { width: 400%; }
       .hero-btn-item { width: 25%; }
-      @keyframes heroBtnLoop { from { transform: translateX(-25%); } to { transform: translateX(0); } }
+      .hero-btn-track { --loop-from: -25%; }
     }
     @keyframes heroBtnLoop {
-      from { transform: translateX(-50%); }
+      from { transform: translateX(var(--loop-from, -50%)); }
       to   { transform: translateX(0); }
     }
     .hero-desc {
@@ -948,6 +948,8 @@
       .services-intro { width: 100%; }
     }
     @media (max-width: 600px) {
+      /* En celular el contenido arranca arriba, debajo del menú, en vez de quedar pegado abajo */
+      #hero { justify-content: flex-start; padding-top: 7rem; padding-bottom: 6rem; }
       .hero-sub { flex-direction: column; gap: 1.5rem; }
       .formatos-list { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
