@@ -953,7 +953,11 @@
       .hero-sub { flex-direction: column; gap: 1.5rem; }
       .hero-copy .hero-desc { text-align: center; }
       .formatos-list { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: 1fr 1fr; }
+      /* Recuadros: entran completos en el ancho del celular */
+      .stats-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+      .stat-card { padding: 1rem; min-width: 0; }
+      .stat-num { font-size: clamp(1.1rem, calc(((100vw - 3.75rem) / 2 - 2rem) / 5), 2.5rem); }
+      .stat-label { font-size: 0.62rem; letter-spacing: 0.06em; overflow-wrap: anywhere; }
       /* Frase naranja arriba a la izquierda, a la altura del botón del menú */
       #hero .hero-tag {
         position: absolute;
