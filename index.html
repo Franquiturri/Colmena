@@ -63,6 +63,20 @@
     a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
 
     /* ── NAV ── */
+    /* Al bajar por la página, el menú (y la frase naranja) llevan un fondo oscuro para leerse sobre cualquier sección */
+    nav::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(22, 8, 4, 0.88); /* --black */
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    nav.has-bg::before { opacity: 1; }
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -237,7 +251,7 @@
     /* Pantallas grandes: el texto amarillo sube a la altura del menú */
     @media (min-width: 1241px) {
       #hero .hero-tag {
-        position: absolute;
+        position: fixed; /* acompaña al menú: se esconde al bajar y vuelve al subir */
         top: calc(1.5rem + 2px); /* +2px: misma altura que el menú */
         left: 2.5rem;
         line-height: 34px;
@@ -960,7 +974,7 @@
       .stat-label { font-size: 0.62rem; letter-spacing: 0.06em; overflow-wrap: anywhere; }
       /* Frase naranja arriba a la izquierda, a la altura del botón del menú */
       #hero .hero-tag {
-        position: absolute;
+        position: fixed; /* acompaña al menú: se esconde al bajar y vuelve al subir */
         top: 1.25rem;
         left: 1.5rem;
         height: var(--nav-cta-h, 45px);
@@ -1405,7 +1419,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       if (!tag || !cta) return;
       function align() {
         const r = cta.getBoundingClientRect();
-        tag.style.setProperty('--nav-cta-top', r.top + 'px');
+        const nav = document.getElementById('navbar');
+        const navTop = nav ? nav.getBoundingClientRect().top : 0;
+        tag.style.setProperty('--nav-cta-top', (r.top - navTop) + 'px');
         tag.style.setProperty('--nav-cta-h', r.height + 'px');
         tag.style.setProperty('--tag-max', Math.max(120, r.left - 24 - 16) + 'px');
       }
@@ -1487,11 +1503,20 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
 
     // ── NAV HIDE ON SCROLL ──
     let lastY = 0;
+    let tagHidden = false;
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
-      navbar.style.transform = y > lastY && y > 100 ? 'translateY(-100%)' : 'translateY(0)';
+      const hide = y > lastY && y > 100;
+      navbar.style.transform = hide ? 'translateY(-100%)' : 'translateY(0)';
+      // la frase naranja hace lo mismo que el menú (solo cuando está fija arriba, en compu grande y celular)
+      const heroTag = document.querySelector('.hero-tag');
+      if (heroTag && getComputedStyle(heroTag).position === 'fixed' && hide !== tagHidden) {
+        tagHidden = hide;
+        gsap.to(heroTag, { y: hide ? -(heroTag.getBoundingClientRect().bottom + 20) : 0, duration: 0.4, ease: 'power2.out', overwrite: 'auto' });
+      }
       navbar.style.transition = 'transform 0.4s ease';
+      navbar.classList.toggle('has-bg', y > window.innerHeight * 0.6);
       lastY = y;
     });
 
