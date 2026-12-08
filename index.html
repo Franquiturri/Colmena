@@ -188,10 +188,13 @@
     .loader {
       position: fixed;
       inset: 0;
-      z-index: 99; /* debajo del menú, así la abeja del logo puede volar por encima */
+      z-index: 98; /* debajo de la portada (que sube) y del menú (la abeja vuela por encima) */
       background: #1d1711;
       pointer-events: none;
     }
+    /* Mientras carga: la portada espera abajo, fuera de la pantalla, y después sube tapando lo oscuro */
+    body:not(.loader-done) { overflow: hidden; }
+    body:not(.loader-done) #hero { z-index: 99; transform: translateY(100%); }
     .loader-done .loader { display: none; }
     /* Mientras carga, el menú está oculto (menos la abeja, que es la que se ve en el centro) */
     body:not(.loader-done) .nav-links,
@@ -1581,11 +1584,11 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
     } else {
       gsap.set(logoBee, { ...beeFromCenter(), opacity: 0 });
       tl.to(logoBee, { opacity: 1, duration: 0.7, ease: 'power2.out' }, 0.15)
-        .addLabel('reveal', 1.35)
-        .to(loaderEl, { yPercent: -100, duration: 1.1, ease: 'power4.inOut' }, 'reveal')
-        .to(logoBee, { x: 0, y: 0, scale: 1, duration: 1.1, ease: 'power3.inOut', onComplete: () => gsap.set(logoBee, { clearProps: 'transform' }) }, 'reveal')
-        .add(() => document.body.classList.add('loader-done'), 'reveal+=0.95')
-        .to(words, { xPercent: 0, duration: 1.3, ease: 'power4.out', stagger: 0.07 }, 'reveal+=0.4');
+        .addLabel('reveal', 1.9)
+        .fromTo('#hero', { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, duration: 1.2, ease: 'power4.inOut',
+          onComplete: () => { gsap.set('#hero', { clearProps: 'transform' }); document.body.classList.add('loader-done'); } }, 'reveal')
+        .to(logoBee, { x: 0, y: 0, scale: 1, duration: 1.2, ease: 'power3.inOut', onComplete: () => gsap.set(logoBee, { clearProps: 'transform' }) }, 'reveal')
+        .to(words, { xPercent: 0, duration: 1.4, ease: 'power4.out', stagger: 0.07 }, 'reveal+=0.3');
     }
     tl.to('.hero-desc',  { opacity: 0.65, duration: 0.8 }, '-=0.3')
       .to('.hero-btn',   { opacity: 1, duration: 0.6 }, '-=0.5')
@@ -1647,6 +1650,8 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         }
       }
     );
+
+    setTimeout(() => document.body.classList.add('loader-done'), 6000);
 
     function enviarWhatsapp(e) {
       e.preventDefault();
