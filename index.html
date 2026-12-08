@@ -1034,8 +1034,8 @@
         line-height: 1.6;
         max-width: calc(var(--tag-max, 200px) - 46px);
       }
-      .nav-logo-word { display: none; }
       .nav-logo-bee { width: 38px; }
+      .nav-logo { min-width: 0; font-size: 0.95rem; gap: 0.5rem; }
       .nav-cta { font-size: 0.6rem; padding: 0.5rem 0.9rem; }
     }
   </style>
@@ -1075,7 +1075,6 @@
     </div>
 
 
-    <div class="hero-tag">Comunicación Única · En la Pantalla y en la Calle</div>
 
     <h1 class="hero-title">
       <span class="hero-title-line"><span><span class="w"><span>Tu</span></span> <span class="w"><span>marca</span></span> <span class="w"><span>en</span></span> <span class="w"><span>la</span></span> <span class="w"><span class="accent">mente</span></span></span></span>
@@ -1579,7 +1578,6 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       gsap.set(words, { xPercent: 0 });
       gsap.set(loaderEl, { display: 'none' });
       document.body.classList.add('loader-done');
-      tl.to('.hero-tag', { opacity: 1, duration: 0.3 });
     } else {
       gsap.set(logoBee, { ...beeFromCenter(), opacity: 0 });
       tl.to(logoBee, { opacity: 1, duration: 0.7, ease: 'power2.out' }, 0.15)
@@ -1587,8 +1585,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         .to(loaderEl, { yPercent: -100, duration: 1.1, ease: 'power4.inOut' }, 'reveal')
         .to(logoBee, { x: 0, y: 0, scale: 1, duration: 1.1, ease: 'power3.inOut', onComplete: () => gsap.set(logoBee, { clearProps: 'transform' }) }, 'reveal')
         .add(() => document.body.classList.add('loader-done'), 'reveal+=0.95')
-        .to(words, { xPercent: 0, duration: 1.3, ease: 'power4.out', stagger: 0.07 }, 'reveal+=0.4')
-        .to('.hero-tag', { opacity: 1, y: 0, duration: 0.8 }, 'reveal+=1.1');
+        .to(words, { xPercent: 0, duration: 1.3, ease: 'power4.out', stagger: 0.07 }, 'reveal+=0.4');
     }
     tl.to('.hero-desc',  { opacity: 0.65, duration: 0.8 }, '-=0.3')
       .to('.hero-btn',   { opacity: 1, duration: 0.6 }, '-=0.5')
