@@ -814,7 +814,7 @@
     .form-bees {
       position: absolute;
       inset: 0;
-      z-index: 2;
+      z-index: 0; /* detrás de la colmena: las abejas se meten por detrás */
       pointer-events: none;
       overflow: hidden;
     }
@@ -1349,7 +1349,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       const layer = document.querySelector('.form-bees');
       if (!hero || !hive || !layer) return;
 
-      const DOOR = { x: 0.4, y: 0.835 };   // la puertita, en % de la imagen (ya espejada)
+      // Punto de llegada: el costado izquierdo de la colmena (ya espejada), en % de la imagen.
+      // Cada abeja apunta a una altura al azar dentro de ese tramo y sigue de largo por detrás.
+      const ENTRY = { x: 0.09, yMin: 0.45, yMax: 0.56 };
       const COUNT = 5;
       const rand = (a, b) => a + Math.random() * (b - a);
 
@@ -1370,8 +1372,8 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         const hr = hero.getBoundingClientRect();
         const kr = hive.getBoundingClientRect();
         const door = {
-          x: kr.left - hr.left + kr.width * DOOR.x,
-          y: kr.top - hr.top + kr.height * DOOR.y
+          x: kr.left - hr.left + kr.width * ENTRY.x,
+          y: kr.top - hr.top + kr.height * rand(ENTRY.yMin, ENTRY.yMax)
         };
         const title = hero.querySelector('.section-title');
         const topLimit = title ? title.getBoundingClientRect().bottom - hr.top + 15 : 20;
@@ -1390,8 +1392,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         }
         // vuelan debajo del título, dentro de la sección
         pts.forEach(pt => { pt.y = Math.min(bottomLimit, Math.max(topLimit, pt.y)); });
-        pts.push({ x: door.x - 55, y: door.y - 18 }); // se acerca a la puerta
-        pts.push(door);                              // y entra
+        pts.push({ x: door.x - 70, y: door.y - 6 });   // se acerca derecho al costado
+        pts.push(door);                               // llega al borde de la colmena
+        pts.push({ x: door.x + kr.width * 0.35, y: door.y + 4 }); // y sigue por detrás (queda tapada)
         bee.pts = pts;
         bee.dur = rand(5200, 7600);
         bee.t0 = now + (firstTime ? rand(0, 6000) : rand(400, 2200));
@@ -1424,7 +1427,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
             let tilt = Math.atan2(dy, Math.abs(dx) || 0.001) * 180 / Math.PI;
             tilt = Math.max(-28, Math.min(28, tilt)) * (facingRight ? 1 : -1);
             const bob = Math.sin(now / 90 + b.phase) * 2.5;
-            const scale = u > 0.88 ? 1 - (u - 0.88) / 0.12 * 0.65 : 1;
+            const scale = 1;
             const op = u < 0.06 ? u / 0.06 : (u > 0.95 ? (1 - u) / 0.05 : 1);
             const w = b.el.offsetWidth, h = b.el.offsetHeight;
             b.el.style.opacity = op;
