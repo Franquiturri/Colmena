@@ -14,6 +14,19 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
+  <script>
+    // Al recargar, la página arranca siempre desde arriba (así la entrada se ve completa)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+    window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+  </script>
+  <script>
+    // Al recargar, el navegador vuelve a donde estabas: la pagina tiene que arrancar siempre arriba,
+    // para que la pantalla de carga se vea igual que la primera vez.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  </script>
   <style>
     :root {
       --green-dark: #3D1508;
