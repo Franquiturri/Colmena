@@ -390,38 +390,6 @@
       100% { transform: scaleY(1) translateY(100%); opacity: 0; }
     }
 
-    /* ── HERO: COLMENA FLOW + ABEJITAS ── */
-    .hero-hive {
-      position: absolute;
-      left: calc(min(631px, 100%) + 6rem);
-      bottom: -1.5rem;
-      height: clamp(160px, 30vh, 340px);
-      width: auto;
-      z-index: 2;
-      pointer-events: none;
-      filter: drop-shadow(0 18px 30px rgba(0,0,0,0.45));
-    }
-    /* Capa donde vuelan las abejitas (cubre todo el hero, no se puede clickear) */
-    .hero-bees {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .hero-bee {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: clamp(26px, 2.4vw, 40px);
-      height: auto;
-      opacity: 0;
-      will-change: transform, opacity;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
-    }
-    @media (max-width: 1279px) {
-      .hero-hive, .hero-bees { display: none; }
-    }
 
     /* ── TICKER ── */
     .ticker-wrap {
@@ -812,9 +780,60 @@
       background: #F0A020;
       padding: 6rem 2.5rem;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 4rem;
       align-items: start;
+      position: relative;
+    }
+    /* Columna izquierda: título en una línea y, debajo, la colmena Flow */
+    .form-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      align-self: stretch;
+      margin-top: -1.5rem; /* el título sube un poco */
+    }
+    #formulario .section-title {
+      white-space: nowrap;
+      font-size: clamp(20px, 3.2vw, 80px); /* después un script lo ajusta al ancho de la columna */
+    }
+    /* "Contacto" arriba de los campos, sin agrandar la sección (usa el espacio de arriba) */
+    #formulario .section-label { margin: calc(-1.2rem - 1.1em - 0.9rem) 0 0.9rem; line-height: 1.1; }
+    .form-hive {
+      height: clamp(160px, 20vw, 280px);
+      width: auto;
+      align-self: flex-end;   /* pegada al centro de la pantalla */
+      margin-top: auto;
+      transform: scaleX(-1);  /* espejada: la puertita mira a la izquierda */
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 18px 24px rgba(26,10,0,0.35));
+    }
+    /* Capa donde vuelan las abejitas (toda la sección, no se puede clickear) */
+    .form-bees {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .form-bee {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(26px, 2.4vw, 40px);
+      height: auto;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 5px 8px rgba(26,10,0,0.35));
+    }
+    .contacto-form { position: relative; z-index: 3; }
+    @media (max-width: 900px) {
+      #formulario { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 4.5rem 1.5rem; }
+      .form-left { margin-top: 0; gap: 1.5rem; }
+      .form-hive { align-self: center; height: 180px; }
+      #formulario .section-label { margin: 0 0 0.6rem; }
     }
     .contacto-form {
       display: flex;
@@ -1045,10 +1064,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         </span>
       </a>
       </div>
-      <img class="hero-hive" src="Assets/Colmena-Flow.png" alt="Colmena Flow" />
     </div>
-
-    <div class="hero-bees" aria-hidden="true"></div>
 
     <div class="hero-scroll">
       <div class="hero-scroll-line"></div>
@@ -1273,11 +1289,13 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
 
   <!-- FORMULARIO -->
   <section id="formulario">
-    <div>
-      <p class="section-label reveal" style="color:#1a0a00">Contacto</p>
-      <h2 class="section-title reveal" style="color:#1a0a00">Hablemos<br/>por WhatsApp.</h2>
+    <div class="form-bees" aria-hidden="true"></div>
+    <div class="form-left">
+      <h2 class="section-title reveal" style="color:#1a0a00">Hablemos por WhatsApp.</h2>
+      <img class="form-hive" src="Assets/Colmena-Flow.png" alt="Colmena Flow" />
     </div>
     <form class="contacto-form reveal" onsubmit="enviarWhatsapp(event)">
+      <p class="section-label" style="color:#1a0a00">Contacto</p>
       <input type="text" id="contact-nombre" placeholder="Tu nombre" />
       <input type="text" id="contact-empresa" placeholder="Empresa (opcional)" />
       <textarea id="contact-mensaje" placeholder="¿En qué te podemos ayudar?"></textarea>
@@ -1323,15 +1341,15 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
 
   <script>
     // ── ABEJITAS VOLANDO HACIA LA PUERTITA DE LA COLMENA ──
-    // Cada abeja sale desde la derecha, sube y baja haciendo curvas
-    // y entra por la ranura de la colmena Flow. Después vuelve a salir otra.
+    // Sección "Hablemos por WhatsApp": cada abeja entra desde el borde izquierdo,
+    // sube y baja haciendo curvas y entra por la ranura de la colmena (espejada).
     (function () {
-      const hero = document.getElementById('hero');
-      const hive = document.querySelector('.hero-hive');
-      const layer = document.querySelector('.hero-bees');
+      const hero = document.getElementById('formulario');
+      const hive = document.querySelector('.form-hive');
+      const layer = document.querySelector('.form-bees');
       if (!hero || !hive || !layer) return;
 
-      const DOOR = { x: 0.6, y: 0.835 };   // la puertita, en % de la imagen de la colmena
+      const DOOR = { x: 0.4, y: 0.835 };   // la puertita, en % de la imagen (ya espejada)
       const COUNT = 5;
       const rand = (a, b) => a + Math.random() * (b - a);
 
@@ -1355,25 +1373,24 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
           x: kr.left - hr.left + kr.width * DOOR.x,
           y: kr.top - hr.top + kr.height * DOOR.y
         };
-        const minX = kr.right - hr.left + 120;
-        const maxX = hr.width + 40;
-        const start = { x: rand(Math.min(minX + 100, maxX), maxX), y: rand(door.y - kr.height * 2, door.y - 20) };
+        const title = hero.querySelector('.section-title');
+        const topLimit = title ? title.getBoundingClientRect().bottom - hr.top + 15 : 20;
+        const bottomLimit = hr.height - 25;
+        const start = { x: rand(-70, -30), y: rand(topLimit, bottomLimit) };
         const pts = [start];
         const hops = 3;
         let up = Math.random() < 0.5 ? -1 : 1;
         for (let i = 1; i <= hops; i++) {
           const k = i / (hops + 1);
           pts.push({
-            x: start.x + (door.x + 90 - start.x) * k,
+            x: start.x + (door.x - 90 - start.x) * k,
             y: start.y + (door.y - 40 - start.y) * k + up * rand(45, 110)
           });
           up = -up;
         }
-        // pueden subir sobre el título, pero no hasta el menú
-        const nav = document.getElementById('navbar');
-        const topLimit = (nav ? nav.getBoundingClientRect().height : 80) + 30;
-        pts.forEach(pt => { pt.y = Math.max(topLimit, pt.y); });
-        pts.push({ x: door.x + 55, y: door.y - 18 }); // se acerca a la puerta
+        // vuelan debajo del título, dentro de la sección
+        pts.forEach(pt => { pt.y = Math.min(bottomLimit, Math.max(topLimit, pt.y)); });
+        pts.push({ x: door.x - 55, y: door.y - 18 }); // se acerca a la puerta
         pts.push(door);                              // y entra
         bee.pts = pts;
         bee.dur = rand(5200, 7600);
@@ -1386,7 +1403,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         const img = document.createElement('img');
         img.src = 'Assets/abejita-mini.png';
         img.alt = '';
-        img.className = 'hero-bee';
+        img.className = 'form-bee';
         layer.appendChild(img);
         bees.push({ el: img });
       }
@@ -1437,6 +1454,23 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       align();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
       window.addEventListener('resize', align);
+    })();
+
+    // ── "HABLEMOS POR WHATSAPP." EN UNA SOLA LÍNEA, DEL ANCHO DE SU COLUMNA ──
+    (function () {
+      const t = document.querySelector('#formulario .section-title');
+      if (!t) return;
+      function fit() {
+        t.style.fontSize = '';
+        const base = parseFloat(getComputedStyle(t).fontSize);
+        const r = document.createRange(); r.selectNodeContents(t);
+        const w = r.getBoundingClientRect().width;
+        const avail = t.parentElement.clientWidth;
+        if (w > 0) t.style.fontSize = Math.min(80, base * avail / w) + 'px';
+      }
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      window.addEventListener('resize', fit);
     })();
 
     // ── TÍTULO DEL HERO A TODO EL ANCHO ──
