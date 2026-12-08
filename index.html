@@ -835,7 +835,7 @@
     /* "Contacto" arriba de los campos, sin agrandar la sección (usa el espacio de arriba) */
     #formulario .section-label { margin: calc(-1.2rem - 1.1em - 0.9rem) 0 0.9rem; line-height: 1.1; }
     .form-hive {
-      height: clamp(160px, 20vw, 280px);
+      height: clamp(170px, 22vw, 310px);
       width: auto;
       align-self: flex-end;   /* pegada al centro de la pantalla */
       margin-top: auto;
@@ -867,7 +867,7 @@
     @media (max-width: 900px) {
       #formulario { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 4.5rem 1.5rem; }
       .form-left { margin-top: 0; gap: 1.5rem; }
-      .form-hive { align-self: center; height: 180px; }
+      .form-hive { align-self: center; height: 200px; }
       #formulario .section-label { margin: 0 0 0.6rem; }
     }
     .contacto-form {
@@ -1339,7 +1339,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
     <div class="form-bees" aria-hidden="true"></div>
     <div class="form-left">
       <h2 class="section-title reveal" style="color:#1a0a00">Hablemos por WhatsApp.</h2>
-      <img class="form-hive" src="Assets/Colmena-Flow.png" alt="Colmena Flow" />
+      <img class="form-hive" src="Assets/Colmena-Flow-Pasto.png" alt="Colmena Flow" />
     </div>
     <form class="contacto-form reveal" onsubmit="enviarWhatsapp(event)">
       <p class="section-label" style="color:#1a0a00">Contacto</p>
@@ -1398,7 +1398,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
 
       // Punto de llegada: el costado izquierdo de la colmena (ya espejada), en % de la imagen.
       // Cada abeja apunta a una altura al azar dentro de ese tramo y sigue de largo por detrás.
-      const ENTRY = { x: 0.09, yMin: 0.45, yMax: 0.56 };
+      const ENTRY = { x: 0.19, yMin: 0.46, yMax: 0.57 }; // entre el caño de miel y el estante
       const COUNT = 5;
       const rand = (a, b) => a + Math.random() * (b - a);
 
