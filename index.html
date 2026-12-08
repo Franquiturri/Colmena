@@ -1560,7 +1560,6 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
     const loaderEl = document.getElementById('loader');
     const logoBee = document.getElementById('logoBee');
     const words = gsap.utils.toArray('.hero-title .w > span');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo(0, 0);
 
     // Posición de partida de la abeja: centro de la pantalla, grande
@@ -1577,11 +1576,8 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
     words.forEach((w, i) => gsap.set(w, { xPercent: i % 2 === 0 ? -110 : 110 }));
 
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    if (reduceMotion) {
-      gsap.set(words, { xPercent: 0 });
-      gsap.set(loaderEl, { display: 'none' });
-      document.body.classList.add('loader-done');
-    } else {
+    {
+      // La entrada se muestra siempre, aunque la compu tenga las animaciones de Windows apagadas
       gsap.set(logoBee, { ...beeFromCenter(), opacity: 0 });
       tl.to(logoBee, { opacity: 1, duration: 0.7, ease: 'power2.out' }, 0.15)
         .addLabel('reveal', 1.9)
