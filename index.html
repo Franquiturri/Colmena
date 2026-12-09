@@ -227,7 +227,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease; /* fundido entre un video y el siguiente */
     }
+    .hero-video.is-active { opacity: 1; }
     /* Tono de marca sobre el video (para que el texto claro se lea) */
     .hero-video-tint {
       position: absolute;
@@ -1083,9 +1086,9 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-video-wrap" aria-hidden="true">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="Assets/colmena-fondo-poster.jpg">
-        <source src="Assets/colmena-fondo.mp4" type='video/mp4; codecs="avc1.640028"' />
-      </video>
+      <!-- Dos videos encimados: mientras uno se ve, el otro prepara el siguiente y se cruzan con un fundido -->
+      <video class="hero-video is-active" autoplay muted playsinline preload="auto" poster="Assets/colmena-fondo-poster.jpg" src="Assets/colmena-fondo.mp4"></video>
+      <video class="hero-video" muted playsinline preload="none"></video>
       <div class="hero-video-tint"></div>
       <div class="hero-video-shade"></div>
     </div>
@@ -1521,6 +1524,58 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       fit();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
       window.addEventListener('resize', fit);
+    })();
+
+    // ── VIDEOS DE FONDO: UNO TRAS OTRO CON FUNDIDO, Y AL TERMINAR VUELVE A EMPEZAR ──
+    (function () {
+      const LIST = [
+        'Assets/colmena-fondo.mp4',
+        'Assets/colmena-fondo-2.mp4',
+        'Assets/colmena-fondo-3.mp4',
+        'Assets/colmena-fondo-4.mp4'
+      ];
+      const FADE = 1.2; // segundos de fundido (igual que en el CSS)
+      const vids = document.querySelectorAll('.hero-video');
+      if (vids.length < 2) return;
+      let cur = 0;          // cuál de los dos <video> se está viendo
+      let idx = 0;          // qué video de la lista está sonando
+      let switching = false;
+
+      function prepare(el, i) {
+        el.src = LIST[i];
+        el.preload = 'auto';
+        el.load();
+      }
+      function next() {
+        if (switching) return;
+        switching = true;
+        const a = vids[cur], b = vids[1 - cur];
+        idx = (idx + 1) % LIST.length;
+        if (!b.src.endsWith(LIST[idx])) prepare(b, idx);
+        b.currentTime = 0;
+        const go = () => {
+          b.classList.add('is-active');
+          a.classList.remove('is-active');
+          cur = 1 - cur;
+          setTimeout(() => {
+            a.pause();
+            prepare(a, (idx + 1) % LIST.length); // deja listo el que sigue
+            switching = false;
+          }, FADE * 1000 + 100);
+        };
+        const p = b.play();
+        if (p && p.then) p.then(go).catch(go); else go();
+      }
+      vids.forEach(v => {
+        v.muted = true;
+        v.addEventListener('timeupdate', () => {
+          if (v !== vids[cur] || !v.duration) return;
+          if (v.duration - v.currentTime <= FADE) next();
+        });
+        v.addEventListener('ended', () => { if (v === vids[cur]) next(); });
+        v.addEventListener('error', () => { if (v === vids[cur]) next(); });
+      });
+      prepare(vids[1], 1); // el segundo video se va cargando de entrada
     })();
 
     // ── TÍTULO DEL HERO A TODO EL ANCHO ──
