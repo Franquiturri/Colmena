@@ -1535,6 +1535,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         'Assets/colmena-fondo-4.mp4'
       ];
       const FADE = 1.2; // segundos de fundido (igual que en el CSS)
+      const EACH = 7;   // cada video se ve 7 segundos y pasa al siguiente
       const vids = document.querySelectorAll('.hero-video');
       if (vids.length < 2) return;
       let cur = 0;          // cuál de los dos <video> se está viendo
@@ -1570,7 +1571,8 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         v.muted = true;
         v.addEventListener('timeupdate', () => {
           if (v !== vids[cur] || !v.duration) return;
-          if (v.duration - v.currentTime <= FADE) next();
+          const until = Math.min(EACH, v.duration - 0.1); // si un video dura menos, cambia justo antes de terminar
+          if (v.currentTime >= until) next();
         });
         v.addEventListener('ended', () => { if (v === vids[cur]) next(); });
         v.addEventListener('error', () => { if (v === vids[cur]) next(); });
