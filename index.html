@@ -1087,7 +1087,7 @@
   <section id="hero">
     <div class="hero-video-wrap" aria-hidden="true">
       <!-- Dos videos encimados: mientras uno se ve, el otro prepara el siguiente y se cruzan con un fundido -->
-      <video class="hero-video is-active" autoplay muted playsinline preload="auto" poster="Assets/colmena-fondo-poster.jpg" src="Assets/colmena-fondo.mp4"></video>
+      <video class="hero-video is-active" autoplay muted playsinline preload="auto" poster="Assets/colmena-fondo-poster.jpg"></video>
       <video class="hero-video" muted playsinline preload="none"></video>
       <div class="hero-video-tint"></div>
       <div class="hero-video-shade"></div>
@@ -1539,11 +1539,26 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       const vids = document.querySelectorAll('.hero-video');
       if (vids.length < 2) return;
       let cur = 0;          // cuál de los dos <video> se está viendo
-      let idx = 0;          // qué video de la lista está sonando
       let switching = false;
 
-      function prepare(el, i) {
-        el.src = LIST[i];
+      // Orden al azar: se mezcla la lista en cada vuelta, sin repetir el mismo video dos veces seguidas
+      function shuffled(avoidFirst) {
+        const a = LIST.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        if (a[0] === avoidFirst) [a[0], a[a.length - 1]] = [a[a.length - 1], a[0]];
+        return a;
+      }
+      const queue = shuffled(null); // fila de videos por pasar (se le agrega otra vuelta mezclada cuando hace falta)
+      function upcoming() {         // el video que viene después del que se está viendo
+        if (queue.length < 2) queue.push(...shuffled(queue[queue.length - 1]));
+        return queue[1];
+      }
+
+      function prepare(el, src) {
+        el.src = src;
         el.preload = 'auto';
         el.load();
       }
@@ -1551,8 +1566,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         if (switching) return;
         switching = true;
         const a = vids[cur], b = vids[1 - cur];
-        idx = (idx + 1) % LIST.length;
-        if (!b.src.endsWith(LIST[idx])) prepare(b, idx);
+        const src = upcoming();
+        queue.shift();
+        if (!b.src.endsWith(src)) prepare(b, src);
         b.currentTime = 0;
         const go = () => {
           b.classList.add('is-active');
@@ -1560,7 +1576,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
           cur = 1 - cur;
           setTimeout(() => {
             a.pause();
-            prepare(a, (idx + 1) % LIST.length); // deja listo el que sigue
+            prepare(a, upcoming()); // deja listo el que sigue
             switching = false;
           }, FADE * 1000 + 100);
         };
@@ -1577,7 +1593,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         v.addEventListener('ended', () => { if (v === vids[cur]) next(); });
         v.addEventListener('error', () => { if (v === vids[cur]) next(); });
       });
-      prepare(vids[1], 1); // el segundo video se va cargando de entrada
+      prepare(vids[0], queue[0]);     // arranca con uno al azar
+      vids[0].play().catch(() => {});
+      prepare(vids[1], upcoming());   // y el segundo se va cargando de entrada
     })();
 
     // ── TÍTULO DEL HERO A TODO EL ANCHO ──
