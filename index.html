@@ -321,6 +321,13 @@
     .hero-title .w > span { display: inline-block; will-change: transform; }
     .hero-title .accent { color: var(--green-neon); }
     .hero-title-line > span { white-space: nowrap; }
+    /* Celular: el título va en 3 renglones más cortos, así cada letra sale más grande */
+    .hero-title-line--mobile { display: none; }
+    @media (max-width: 600px) {
+      .hero-title-line--desktop { display: none; }
+      .hero-title-line--mobile { display: block; }
+      .hero-title { width: calc(100% + 2rem); margin-left: -1rem; margin-right: -1rem; }
+    }
     .hero-sub {
       margin-top: 2.5rem;
       display: flex;
@@ -1095,9 +1102,12 @@
 
 
 
-    <h1 class="hero-title">
-      <span class="hero-title-line"><span><span class="w"><span>Tu</span></span> <span class="w"><span>marca</span></span> <span class="w"><span>en</span></span> <span class="w"><span>la</span></span> <span class="w"><span class="accent">mente</span></span></span></span>
-      <span class="hero-title-line"><span><span class="w"><span>de</span></span> <span class="w"><span>tu</span></span> <span class="w"><span>cliente.</span></span></span></span>
+    <h1 class="hero-title" aria-label="Tu marca en la mente de tu cliente.">
+      <span class="hero-title-line hero-title-line--desktop" aria-hidden="true"><span><span class="w"><span>Tu</span></span> <span class="w"><span>marca</span></span> <span class="w"><span>en</span></span> <span class="w"><span>la</span></span> <span class="w"><span class="accent">mente</span></span></span></span>
+      <span class="hero-title-line hero-title-line--desktop" aria-hidden="true"><span><span class="w"><span>de</span></span> <span class="w"><span>tu</span></span> <span class="w"><span>cliente.</span></span></span></span>
+      <span class="hero-title-line hero-title-line--mobile" aria-hidden="true"><span><span class="w"><span>Tu</span></span> <span class="w"><span>marca</span></span></span></span>
+      <span class="hero-title-line hero-title-line--mobile" aria-hidden="true"><span><span class="w"><span>en</span></span> <span class="w"><span>la</span></span> <span class="w"><span class="accent">mente</span></span></span></span>
+      <span class="hero-title-line hero-title-line--mobile" aria-hidden="true"><span><span class="w"><span>de</span></span> <span class="w"><span>tu</span></span> <span class="w"><span>cliente.</span></span></span></span>
     </h1>
 
     <div class="hero-sub">
@@ -1647,7 +1657,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
     // 3) Las palabras del título entran deslizándose de costado (alternando lados).
     const loaderEl = document.getElementById('loader');
     const logoBee = document.getElementById('logoBee');
-    const words = gsap.utils.toArray('.hero-title .w > span');
+    const words = gsap.utils.toArray('.hero-title .w > span').filter(w => w.offsetParent !== null); // solo las palabras que se ven (compu o celular)
     window.scrollTo(0, 0);
 
     // Posición de partida de la abeja: centro de la pantalla, grande
