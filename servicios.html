@@ -6,7 +6,7 @@
   <title>Servicios — Colmena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --dark: #3D1508;      /* marrón de fondo */
@@ -74,7 +74,7 @@
     /* ── ENTRADA ── */
     .intro {
       padding: clamp(8rem, 16vh, 11rem) var(--pad) clamp(2rem, 5vw, 3.5rem);
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36vw);
       gap: 2rem 4rem; align-items: end;
     }
     .display {
@@ -82,8 +82,19 @@
       line-height: 1.02; letter-spacing: -0.03em;
     }
     .intro h1 { font-size: clamp(2.4rem, 7.4vw, 7.5rem); }
-    .intro p { font-size: 1.05rem; line-height: 1.7; opacity: 0.8; max-width: 34ch; }
-    @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } }
+    /* Frase en grotesca extendida: más alta que el título, sube hasta debajo del menú sin agrandar la sección */
+    .intro p {
+      font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600;
+      font-size: 3.2vw; line-height: 1.1; letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+    /* el margen negativo hace que la frase crezca hacia arriba (hasta debajo del menú) sin empujar el título */
+    @media (min-width: 901px) { .intro p { margin-top: -100vh; white-space: nowrap; } }
+    @media (max-width: 900px) { .br-desk { display: none; } }
+    @media (max-width: 900px) {
+      .intro { grid-template-columns: 1fr; }
+      .intro p { font-size: clamp(1.35rem, 5.6vw, 2.2rem); }
+    }
 
     /* ── LAS DOS PUERTAS: Vía pública / Publicidad digital ── */
     .doors {
@@ -222,7 +233,7 @@
   <main>
     <header class="intro">
       <h1 class="display">Así<br>trabajamos.</h1>
-      <p>Llevamos tu marca a la calle y a la pantalla. Elegí por dónde empezar y mirá campañas que ya hicimos.</p>
+      <p>De nuestra mente,<br class="br-desk"> a la pantalla<br class="br-desk"> y a la calle.<br class="br-desk"> Tu brillo merece<br class="br-desk"> ser visto.</p>
     </header>
 
     <div class="doors">
