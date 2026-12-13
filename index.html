@@ -492,13 +492,12 @@
     #about {
       background: var(--black);
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 6rem;
+      grid-template-columns: minmax(0, 1fr);
       align-items: center;
     }
     .about-statement {
       font-family: 'Space Mono', monospace;
-      font-size: clamp(28px, calc(4.9vw - 3px), 120px); /* llega hasta casi los recuadros */
+      font-size: clamp(28px, calc(4.9vw - 3px), 120px); 
       font-weight: 700;
       line-height: 1.05;
       letter-spacing: -0.02em;
@@ -512,33 +511,12 @@
     }
     .about-statement .neon { color: var(--green-neon); }
     .about-statement .punto { margin-left: -0.15em; } /* acerca el punto final al texto */
-    .about-right { display: flex; flex-direction: column; gap: 3rem; }
     .about-text {
       font-size: 1rem;
       line-height: 1.75;
       color: var(--off-white);
       opacity: 0.65;
       max-width: 420px;
-    }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .stat-card {
-      border: 1px solid rgba(240, 160, 32, 0.2);
-      padding: 1.5rem;
-    }
-    .stat-num {
-      font-family: 'Space Mono', monospace;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--green-neon);
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--off-white);
-      opacity: 0.5;
-      margin-top: 0.5rem;
     }
 
     /* ── SERVICIOS ── */
@@ -1071,11 +1049,6 @@
       .hero-sub { flex-direction: column; gap: 1.5rem; }
       .hero-copy .hero-desc { text-align: center; }
       .formatos-list { grid-template-columns: 1fr; }
-      /* Recuadros: entran completos en el ancho del celular */
-      .stats-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
-      .stat-card { padding: 1rem; min-width: 0; }
-      .stat-num { font-size: clamp(1.1rem, calc(((100vw - 3.75rem) / 2 - 2rem) / 5), 2.5rem); }
-      .stat-label { font-size: 0.62rem; letter-spacing: 0.06em; overflow-wrap: anywhere; }
       /* Frase naranja arriba a la izquierda, a la altura del botón del menú */
       #hero .hero-tag {
         position: fixed; /* acompaña al menú: se esconde al bajar y vuelve al subir */
@@ -1191,26 +1164,6 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       <p class="about-statement">
         Conectamos marcas<br>con <span class="neon">su público</span><span class="punto">.</span><br>Todos los días<span class="punto">.</span><br>En todos lados<span class="punto">.</span>
       </p>
-    </div>
-    <div class="about-right">
-      <div class="stats-grid">
-        <div class="stat-card reveal">
-          <div class="stat-num">500+</div>
-          <div class="stat-label">Espacios para vos</div>
-        </div>
-        <div class="stat-card reveal">
-          <div class="stat-num">MILES</div>
-          <div class="stat-label">De impactos diariamente</div>
-        </div>
-        <div class="stat-card reveal">
-          <div class="stat-num">BUE+PROV</div>
-          <div class="stat-label">Buenos Aires//CABA//GBA Norte</div>
-        </div>
-        <div class="stat-card reveal">
-          <div class="stat-num">15+</div>
-          <div class="stat-label">Campañas realizadas</div>
-        </div>
-      </div>
     </div>
   </section>
 
