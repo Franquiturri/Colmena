@@ -89,6 +89,11 @@
       color: var(--cream);
     }
     /* el margen negativo hace que la frase crezca hacia arriba (hasta debajo del menú) sin empujar el título */
+    /* En compu: título y frase con la misma altura (el título arranca donde arranca la frase) */
+    @media (min-width: 901px) {
+      .intro { padding-top: 6rem; grid-template-columns: auto auto; justify-content: space-between; column-gap: 2rem; }
+      .intro h1 { font-size: 8.6vw; }
+    }
     @media (min-width: 901px) { .intro p { margin-top: -100vh; white-space: nowrap; text-align: right; justify-self: end; } }
     @media (max-width: 900px) { .br-desk { display: none; } }
     @media (max-width: 900px) {
