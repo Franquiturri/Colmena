@@ -499,8 +499,11 @@
     /* Botón "Descubrí cómo": lleva a Servicios */
     .about-cta {
       display: block;
-      width: clamp(200px, 19vw, 360px);
-      margin-right: 4vw;
+      width: clamp(200px, 31.5vw, 640px);
+      margin-right: 4.3vw;
+      /* más grande que el texto, pero usa el espacio libre de arriba y abajo: la sección no crece */
+      margin-top: calc(-5.5vw - 22px);
+      margin-bottom: calc(-5.5vw - 22px);
       border-radius: 50%;
       transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -515,7 +518,7 @@
     .about-cta:focus-visible { outline: 3px solid var(--green-neon); outline-offset: 8px; }
     @media (max-width: 900px) {
       #about { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-      .about-cta { justify-self: center; margin-right: 0; width: clamp(170px, 46vw, 240px); }
+      .about-cta { justify-self: center; margin: 0; width: clamp(170px, 46vw, 240px); }
     }
     .about-statement {
       font-family: 'Space Mono', monospace;
