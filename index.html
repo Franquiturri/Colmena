@@ -545,7 +545,7 @@
     /* ── GALERÍA: CINTA DE FOTOS QUE SE DESLIZA A LA IZQUIERDA ── */
     #galeria {
       background: var(--black);
-      padding: 0 0 8rem;           /* la cinta va de borde a borde */
+      padding: 0 0 2.5rem;         /* la cinta va de borde a borde; abajo, poco espacio antes de Servicios */
     }
     .slideshow { overflow: hidden; }
     .slide-track {
@@ -557,7 +557,7 @@
     .slideshow:hover .slide-track { animation-play-state: paused; } /* se frena al pasar el mouse */
     .slide {
       display: block;
-      height: clamp(240px, 42vh, 440px);
+      height: clamp(300px, 56vh, 620px);
       width: auto;
       flex-shrink: 0;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 40px -12px rgba(0, 0, 0, 0.55);
@@ -568,9 +568,9 @@
       to   { transform: translateX(calc(-50% - 0.625rem)); }
     }
     @media (max-width: 600px) {
-      #galeria { padding: 0 0 5rem; }
+      #galeria { padding: 0 0 2rem; }
       .slide-track { gap: 0.75rem; animation-duration: 45s; }
-      .slide { height: clamp(200px, 34vh, 300px); }
+      .slide { height: clamp(240px, 45vh, 400px); }
       @keyframes galeriaLoop { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 0.375rem)); } }
     }
 
