@@ -492,8 +492,30 @@
     #about {
       background: var(--black);
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 3rem;
       align-items: center;
+    }
+    /* Botón "Descubrí cómo": lleva a Servicios */
+    .about-cta {
+      display: block;
+      width: clamp(200px, 19vw, 360px);
+      margin-right: 4vw;
+      border-radius: 50%;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .about-cta img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)) drop-shadow(0 24px 40px rgba(240, 160, 32, 0.18));
+    }
+    .about-cta:hover { transform: rotate(-8deg) scale(1.05); }
+    .about-cta:active { transform: rotate(-8deg) scale(0.96); }
+    .about-cta:focus-visible { outline: 3px solid var(--green-neon); outline-offset: 8px; }
+    @media (max-width: 900px) {
+      #about { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .about-cta { justify-self: center; margin-right: 0; width: clamp(170px, 46vw, 240px); }
     }
     .about-statement {
       font-family: 'Space Mono', monospace;
@@ -1165,6 +1187,9 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         Conectamos marcas<br>con <span class="neon">su público</span><span class="punto">.</span><br>Todos los días<span class="punto">.</span><br>En todos lados<span class="punto">.</span>
       </p>
     </div>
+    <a href="#servicios" class="about-cta" aria-label="Descubrí cómo: ver lo que hacemos">
+      <img class="reveal" src="Assets/boton-descubri-como.png" alt="" />
+    </a>
   </section>
 
   <!-- GALERÍA: cinta de fotos de campañas que se desliza a la izquierda sin fin (fotos en Assets/slideshow) -->
