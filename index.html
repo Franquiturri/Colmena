@@ -75,6 +75,13 @@
     }
     a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
 
+    /* En celu (pantallas táctiles o angostas) no se muestra el puntero personalizado */
+    @media (hover: none), (pointer: coarse), (max-width: 768px) {
+      .cursor, .cursor-ring { display: none !important; }
+      body, body * { cursor: auto !important; }
+      a, button, [role="button"] { cursor: pointer !important; }
+    }
+
     /* ── NAV ── */
     /* Al bajar por la página, el menú (y la frase naranja) llevan un fondo oscuro para leerse sobre cualquier sección */
     nav::before {
