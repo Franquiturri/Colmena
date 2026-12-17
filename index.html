@@ -1160,6 +1160,25 @@
       .nav-logo { min-width: 0; font-size: 0.95rem; gap: 0.5rem; }
       .nav-cta { font-size: 0.6rem; padding: 0.5rem 0.9rem; }
     }
+
+    /* ── SOLO CELULAR: todo el texto centrado (en compu no cambia nada) ── */
+    @media (max-width: 600px) {
+      #about, #clientes, #proceso, #contacto, #formulario, footer { text-align: center; }
+      /* Confían en nosotros */
+      .clientes-logos { justify-content: center; padding-left: 0; }
+      .cliente { margin: 0 auto; }
+      /* Cómo trabajamos: número arriba y nombre abajo, centrados */
+      .step { grid-template-columns: 1fr; justify-items: center; gap: 0.5rem; padding: 1.75rem 0; }
+      .step:hover { padding-left: 0; }
+      /* Hablemos por WhatsApp */
+      .form-left { align-items: center; }
+      .contacto-btn { align-self: center; }
+      .contacto-form input, .contacto-form textarea { text-align: center; }
+      /* Pie de página */
+      .footer-top { align-items: center; }
+      .footer-social { justify-content: center; }
+      .footer-nav { justify-items: center; }
+    }
   </style>
 </head>
 <body>
