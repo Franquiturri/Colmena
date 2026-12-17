@@ -761,10 +761,20 @@
       background: var(--off-white);
       padding: 7rem 2.5rem;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 4rem;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); /* el logo arranca cerca del centro */
+      column-gap: 3rem;
+      row-gap: 3.5rem;
       align-items: center;
     }
+    .clientes-detalle {
+      grid-column: 1 / -1;
+      max-width: 75%;
+      font-size: clamp(1rem, 1.25vw, 1.25rem);
+      line-height: 1.7;
+      color: var(--black);
+      opacity: 0.8;
+    }
+    .clientes-detalle strong { font-weight: 700; opacity: 1; }
     #clientes .section-label { color: var(--green-dark); opacity: 0.7; }
     #clientes .section-title { color: var(--black); }
     #clientes .punto-neon { color: var(--green-neon); }
@@ -775,7 +785,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 2rem;
-      justify-content: flex-end;
+      justify-content: flex-start;
+      padding-left: 1rem;
     }
     .cliente { width: clamp(200px, 22vw, 320px); margin: 0; }
     .cliente img {
@@ -800,6 +811,8 @@
     @media (max-width: 900px) {
       #clientes { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 5rem 1.5rem; }
       .clientes-logos { justify-content: flex-start; }
+      .clientes-detalle { max-width: none; }
+      .clientes-logos { padding-left: 0; }
       .cliente { width: min(280px, 100%); }
     }
 
@@ -1302,6 +1315,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         <p class="cliente-name">ACECC<span> — Escuela Canina de Catástrofe</span></p>
       </li>
     </ul>
+    <p class="clientes-detalle reveal"><strong>ACECC</strong> es una asociación dedicada a la búsqueda y rescate de humanos, reconocida por Protección Civil e internacionalmente por la IRO.</p>
   </section>
 
   <!-- PROCESO -->
