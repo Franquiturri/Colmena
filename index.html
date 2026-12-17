@@ -756,6 +756,53 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* ── CONFÍAN EN NOSOTROS ── */
+    #clientes {
+      background: var(--off-white);
+      padding: 7rem 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4rem;
+      align-items: center;
+    }
+    #clientes .section-label { color: var(--green-dark); opacity: 0.7; }
+    #clientes .section-title { color: var(--black); }
+    #clientes .punto-neon { color: var(--green-neon); }
+    .clientes-logos {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: flex-end;
+    }
+    .cliente { width: clamp(200px, 22vw, 320px); margin: 0; }
+    .cliente img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+      padding: 10px;
+      box-shadow: 0 1px 2px rgba(61, 21, 8, 0.12), 0 12px 30px -8px rgba(61, 21, 8, 0.25);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+    }
+    .cliente:hover img { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 2px 4px rgba(61, 21, 8, 0.12), 0 24px 44px -10px rgba(61, 21, 8, 0.32); }
+    .cliente-name {
+      margin-top: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .cliente-name span { opacity: 0.55; }
+    @media (max-width: 900px) {
+      #clientes { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 5rem 1.5rem; }
+      .clientes-logos { justify-content: flex-start; }
+      .cliente { width: min(280px, 100%); }
+    }
+
     /* ── PROCESO ── */
     #proceso { background: var(--green-dark); }
     .proceso-steps {
@@ -1242,6 +1289,20 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       <span class="marquee-sep">✦</span>
     </div>
   </div>
+
+  <!-- CONFÍAN EN NOSOTROS (clientes) — fondo claro para que se note que es otra sección -->
+  <section id="clientes" aria-labelledby="clientes-title">
+    <div class="clientes-head">
+      <p class="section-label reveal">Clientes</p>
+      <h2 class="section-title reveal" id="clientes-title">Confían<br/>en nosotros<span class="punto-neon">.</span></h2>
+    </div>
+    <ul class="clientes-logos">
+      <li class="cliente reveal">
+        <img src="Assets/clientes/acecc.jpg" alt="Logo de ACECC, Asociación Civil Escuela Canina de Catástrofe" loading="lazy" />
+        <p class="cliente-name">ACECC<span> — Escuela Canina de Catástrofe</span></p>
+      </li>
+    </ul>
+  </section>
 
   <!-- PROCESO -->
   <section id="proceso">
