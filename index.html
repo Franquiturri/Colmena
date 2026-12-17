@@ -759,7 +759,7 @@
     /* ── CONFÍAN EN NOSOTROS ── */
     #clientes {
       background: var(--off-white);
-      padding: 7rem 2.5rem;
+      padding: 7rem 2.5rem 2.5rem; /* abajo termina justo después del texto */
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); /* el logo arranca cerca del centro */
       column-gap: 3rem;
@@ -768,8 +768,8 @@
     }
     .clientes-detalle {
       grid-column: 1 / -1;
-      max-width: 75%;
-      font-size: clamp(1rem, 1.25vw, 1.25rem);
+      max-width: none;  /* de punta a punta */
+      font-size: clamp(1.1rem, 1.7vw, 1.75rem);
       line-height: 1.7;
       color: var(--black);
       opacity: 0.8;
@@ -809,7 +809,7 @@
     }
     .cliente-name span { opacity: 0.55; }
     @media (max-width: 900px) {
-      #clientes { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 5rem 1.5rem; }
+      #clientes { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 5rem 1.5rem 2rem; }
       .clientes-logos { justify-content: flex-start; }
       .clientes-detalle { max-width: none; }
       .clientes-logos { padding-left: 0; }
