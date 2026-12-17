@@ -759,11 +759,11 @@
     /* ── CONFÍAN EN NOSOTROS ── */
     #clientes {
       background: var(--off-white);
-      padding: 7rem 2.5rem 2.5rem; /* abajo termina justo después del texto */
+      padding: 4rem 2.5rem 2.5rem; /* abajo termina justo después del texto */
       display: grid;
       grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); /* el logo arranca cerca del centro */
       column-gap: 3rem;
-      row-gap: 3.5rem;
+      row-gap: 2rem;
       align-items: center;
     }
     .clientes-detalle {
@@ -788,7 +788,7 @@
       justify-content: flex-start;
       padding-left: 1rem;
     }
-    .cliente { width: clamp(200px, 22vw, 320px); margin: 0; }
+    .cliente { width: clamp(175px, 19.1vw, 276px); margin: 0; }
     .cliente img {
       display: block;
       width: 100%;
@@ -809,11 +809,11 @@
     }
     .cliente-name span { opacity: 0.55; }
     @media (max-width: 900px) {
-      #clientes { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 5rem 1.5rem 2rem; }
+      #clientes { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 3.5rem 1.5rem 2rem; }
       .clientes-logos { justify-content: flex-start; }
       .clientes-detalle { max-width: none; }
       .clientes-logos { padding-left: 0; }
-      .cliente { width: min(280px, 100%); }
+      .cliente { width: min(216px, 100%); }
     }
 
     /* ── PROCESO ── */
