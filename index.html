@@ -1161,6 +1161,8 @@
       .nav-cta { font-size: 0.6rem; padding: 0.5rem 0.9rem; }
     }
 
+    .step-short { display: none; } /* versión corta: solo se usa en celular */
+
     /* ── SOLO CELULAR: todo el texto centrado (en compu no cambia nada) ── */
     @media (max-width: 600px) {
       #about, #clientes, #proceso, #contacto, #formulario, footer { text-align: center; }
@@ -1170,6 +1172,34 @@
       /* Cómo trabajamos: número arriba y nombre abajo, centrados */
       .step { grid-template-columns: 1fr; justify-items: center; gap: 0.5rem; padding: 1.75rem 0; }
       .step:hover { padding-left: 0; }
+      /* Cómo trabajamos: al tocar un paso se despliega una descripción corta */
+      .step { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .step:focus-visible { outline: 2px solid var(--green-neon); outline-offset: -2px; }
+      .step-name::after {            /* pista de que se puede tocar */
+        content: '+';
+        display: inline-block;
+        margin-left: 0.6rem;
+        color: var(--green-neon);
+        font-weight: 400;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .step.is-open .step-name::after { transform: rotate(45deg); }
+      .step.is-open { background: rgba(240, 160, 32, 0.06); }
+      .step-short {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 0.4s ease, opacity 0.3s ease;
+      }
+      .step-short > span {
+        overflow: hidden;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--off-white);
+        opacity: 0.75;
+        max-width: 30ch;
+      }
+      .step.is-open .step-short { grid-template-rows: 1fr; opacity: 1; }
       /* Hablemos por WhatsApp */
       .form-left { align-items: center; }
       .contacto-btn { align-self: center; }
@@ -1346,26 +1376,31 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       <div class="step reveal">
         <span class="step-num">01</span>
         <span class="step-name">Brief</span>
+        <span class="step-short"><span>Conocemos tu marca, tus objetivos y tu presupuesto.</span></span>
         <span class="step-desc">Entendemos tu marca, objetivos, presupuesto y plazo para diseñar la estrategia adecuada.</span>
       </div>
       <div class="step reveal">
         <span class="step-num">02</span>
         <span class="step-name">Estrategia</span>
+        <span class="step-short"><span>Elegimos los canales justos, en digital y en la calle.</span></span>
         <span class="step-desc">Definimos el mix de canales ideal — digital y exterior — con proyecciones de alcance, frecuencia y ROI esperado.</span>
       </div>
       <div class="step reveal">
         <span class="step-num">03</span>
         <span class="step-name">Creatividad</span>
+        <span class="step-short"><span>Creamos las piezas para cada canal.</span></span>
         <span class="step-desc">Desarrollamos piezas adaptadas a cada canal: creatividades digitales, gráficas para vía pública e intervenciones urbanas.</span>
       </div>
       <div class="step reveal">
         <span class="step-num">04</span>
         <span class="step-name">Activación</span>
+        <span class="step-short"><span>Lanzamos la campaña online y en vía pública.</span></span>
         <span class="step-desc">Lanzamos campañas digitales y ejecutamos la instalación de soportes en vía pública con control de calidad total.</span>
       </div>
       <div class="step reveal">
         <span class="step-num">05</span>
         <span class="step-name">Optimización</span>
+        <span class="step-short"><span>Medimos, ajustamos y te mostramos los resultados.</span></span>
         <span class="step-desc">Medimos resultados en tiempo real, optimizamos la inversión y entregamos reportes completos de performance.</span>
       </div>
     </div>
@@ -1646,6 +1681,40 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       prepare(vids[0], queue[0]);     // arranca con uno al azar
       vids[0].play().catch(() => {});
       prepare(vids[1], upcoming());   // y el segundo se va cargando de entrada
+    })();
+
+    // ── SOLO CELULAR: PASOS DE "CÓMO TRABAJAMOS" QUE SE DESPLIEGAN AL TOCARLOS ──
+    // Se abre uno a la vez; al seguir scrolleando se vuelve a cerrar solo.
+    (function () {
+      const mq = window.matchMedia('(max-width: 600px)');
+      const steps = [...document.querySelectorAll('#proceso .step')];
+      if (!steps.length) return;
+      let openY = null;
+      function closeAll() {
+        steps.forEach(s => { s.classList.remove('is-open'); if (mq.matches) s.setAttribute('aria-expanded', 'false'); });
+        openY = null;
+      }
+      function setup() {
+        steps.forEach(s => {
+          if (mq.matches) { s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); s.setAttribute('aria-expanded', 'false'); }
+          else { s.removeAttribute('role'); s.removeAttribute('tabindex'); s.removeAttribute('aria-expanded'); s.classList.remove('is-open'); }
+        });
+      }
+      function toggle(s) {
+        if (!mq.matches) return;
+        const willOpen = !s.classList.contains('is-open');
+        closeAll();
+        if (willOpen) { s.classList.add('is-open'); s.setAttribute('aria-expanded', 'true'); openY = window.scrollY; }
+      }
+      steps.forEach(s => {
+        s.addEventListener('click', () => toggle(s));
+        s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(s); } });
+      });
+      window.addEventListener('scroll', () => {
+        if (openY !== null && Math.abs(window.scrollY - openY) > 60) closeAll(); // seguís scrolleando: se guarda
+      }, { passive: true });
+      mq.addEventListener ? mq.addEventListener('change', setup) : mq.addListener(setup);
+      setup();
     })();
 
     // ── TÍTULO DEL HERO A TODO EL ANCHO ──
