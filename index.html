@@ -1218,6 +1218,16 @@
 
   <!-- Pantalla de carga -->
   <div class="loader" id="loader" aria-hidden="true"></div>
+  <script>
+    // Red de seguridad sin depender de nada: si a los 9 segundos la entrada no terminó
+    // (por ejemplo, si no cargó la librería de animaciones), muestra la página normal.
+    setTimeout(function () {
+      if (document.body.classList.contains('loader-done')) return;
+      var h = document.getElementById('hero'); if (h) h.style.transform = 'none';
+      var b = document.getElementById('logoBee'); if (b) { b.style.transform = 'none'; b.style.opacity = '1'; }
+      document.body.classList.add('loader-done');
+    }, 9000);
+  </script>
 
   <!-- Custom cursor -->
   <div class="cursor" id="cursor"></div>
@@ -1901,7 +1911,21 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
     });
 
-    setTimeout(() => document.body.classList.add('loader-done'), 6000);
+    // Plan B de la entrada: si la animación se frenó (pestaña en segundo plano, compu lenta),
+    // la termina de golpe para que nunca quede la abeja grande en el medio ni la portada abajo.
+    function finishIntro() {
+      if (document.body.classList.contains('loader-done')) return;
+      tl.progress(1);                                   // salta al final: portada arriba, abeja en el logo
+      gsap.set('#hero', { clearProps: 'transform' });
+      gsap.set(logoBee, { clearProps: 'transform', opacity: 1 });
+      document.body.classList.add('loader-done');
+    }
+    const introStart = Date.now();
+    setTimeout(finishIntro, 6000);
+    document.addEventListener('visibilitychange', () => {
+      // si volvés a la pestaña y la entrada no terminó, se completa enseguida
+      if (!document.hidden && Date.now() - introStart > 2500) finishIntro();
+    });
 
     function enviarWhatsapp(e) {
       e.preventDefault();
