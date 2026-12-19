@@ -86,6 +86,8 @@
       font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.25em;
       text-transform: uppercase; color: var(--honey); margin-bottom: 1.25rem;
     }
+    /* En compu: la frase sube hasta quedar justo debajo del logo de Colmena (el resto no se mueve) */
+    @media (min-width: 901px) { .kicker { position: relative; top: -2.9rem; } }
     .intro h1 { font-size: clamp(3.4rem, 12vw, 11rem); color: var(--cream); }
     .intro .sub {
       margin-top: 1.25rem; max-width: 34ch;
