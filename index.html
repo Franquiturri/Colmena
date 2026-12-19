@@ -1722,24 +1722,48 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       setup();
     })();
 
-    // ── LOGO DE ACECC: LADRA AL TOCARLO Y DESPUÉS ABRE SU PÁGINA ──
-    // Es el único sonido de la página: solo suena en este momento.
+    // ── LOGO DE ACECC: LADRA AL INSTANTE AL TOCARLO Y DESPUÉS ABRE SU PÁGINA ──
+    // Es el único sonido de la página. El ladrido queda cargado desde que abre la página
+    // y arranca apenas el dedo (o el mouse) toca el logo, sin esperar a que se suelte.
     (function () {
       const link = document.querySelector('.cliente-link');
       if (!link) return;
-      const guau = new Audio('Assets/sonidos/ladrido.mp3');
-      guau.preload = 'auto';
-      link.addEventListener('click', e => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // abrir en otra pestaña: sin sonido
-        e.preventDefault();
-        const go = () => { window.location.href = link.href; };
+      const SRC = 'Assets/sonidos/ladrido.mp3';
+      const AC = window.AudioContext || window.webkitAudioContext;
+      let ctx = null, buffer = null, start = 0, played = false;
+      if (AC) {
         try {
-          guau.currentTime = 0;
-          const p = guau.play();
-          if (p && p.catch) p.catch(go); // si el celu no deja reproducir, entra igual
-        } catch (err) { go(); return; }
-        setTimeout(go, 800); // deja escuchar el "guau, guau" y entra
+          ctx = new AC();
+          fetch(SRC).then(r => r.arrayBuffer())
+            .then(d => new Promise((ok, ko) => ctx.decodeAudioData(d, ok, ko)))
+            .then(buf => {
+              buffer = buf;
+              const ch = buf.getChannelData(0);          // salta el silencio del principio del mp3
+              let i = 0; while (i < ch.length && Math.abs(ch[i]) < 0.02) i++;
+              start = i / buf.sampleRate;
+            }).catch(() => {});
+        } catch (e) { ctx = null; }
+      }
+      const fallback = new Audio(SRC); fallback.preload = 'auto';
+      function bark() {
+        if (played) return;
+        played = true;
+        if (ctx && buffer) {
+          if (ctx.state === 'suspended') ctx.resume();
+          const s = ctx.createBufferSource();
+          s.buffer = buffer; s.connect(ctx.destination); s.start(0, start);
+        } else {
+          try { fallback.currentTime = 0; const p = fallback.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+        }
+      }
+      link.addEventListener('pointerdown', e => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) bark(); });
+      link.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // otra pestaña: sin sonido
+        e.preventDefault();
+        bark();                                   // por si se entró con el teclado
+        setTimeout(() => { played = false; window.location.href = link.href; }, 650);
       });
+      window.addEventListener('pageshow', () => { played = false; }); // al volver con "atrás", que ladre de nuevo
     })();
 
     // ── TÍTULO DEL HERO A TODO EL ANCHO ──
