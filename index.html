@@ -1722,46 +1722,60 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       setup();
     })();
 
-    // ── LOGO DE ACECC: LADRA AL INSTANTE AL TOCARLO Y DESPUÉS ABRE SU PÁGINA ──
-    // Es el único sonido de la página. El ladrido queda cargado desde que abre la página
-    // y arranca apenas el dedo (o el mouse) toca el logo, sin esperar a que se suelte.
+    // ── LOGO DE ACECC: LADRA AL TOCARLO Y DESPUÉS ABRE SU PÁGINA ──
+    // Es el único sonido de la página. Funciona también en iPhone (incluso en modo silencio):
+    // - el sonido queda cargado desde que abre la página;
+    // - el primer toque/click en cualquier lado "destraba" el audio, así el ladrido sale al instante;
+    // - si todavía no estaba destrabado, al tocar el logo suena igual con el reproductor común.
     (function () {
       const link = document.querySelector('.cliente-link');
       if (!link) return;
       const SRC = 'Assets/sonidos/ladrido.mp3';
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone: que suene aunque esté en silencio
       const AC = window.AudioContext || window.webkitAudioContext;
-      let ctx = null, buffer = null, start = 0, played = false;
+      let ctx = null, buffer = null, played = false;
       if (AC) {
         try {
           ctx = new AC();
           fetch(SRC).then(r => r.arrayBuffer())
             .then(d => new Promise((ok, ko) => ctx.decodeAudioData(d, ok, ko)))
-            .then(buf => {
-              buffer = buf;
-              const ch = buf.getChannelData(0);          // salta el silencio del principio del mp3
-              let i = 0; while (i < ch.length && Math.abs(ch[i]) < 0.02) i++;
-              start = i / buf.sampleRate;
-            }).catch(() => {});
+            .then(buf => { buffer = buf; }).catch(() => {});
         } catch (e) { ctx = null; }
       }
-      const fallback = new Audio(SRC); fallback.preload = 'auto';
-      function bark() {
-        if (played) return;
-        played = true;
-        if (ctx && buffer) {
-          if (ctx.state === 'suspended') ctx.resume();
-          const s = ctx.createBufferSource();
-          s.buffer = buffer; s.connect(ctx.destination); s.start(0, start);
-        } else {
-          try { fallback.currentTime = 0; const p = fallback.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+      const el = new Audio(SRC); el.preload = 'auto'; el.playsInline = true;
+
+      // Destrabar el audio con el primer gesto real del usuario (iPhone lo exige)
+      let elReady = false;
+      function unlock() {
+        if (!elReady) { el.load(); elReady = true; }
+        if (ctx && ctx.state !== 'running') {
+          ctx.resume().then(() => {
+            const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0);
+          }).catch(() => {});
         }
       }
-      link.addEventListener('pointerdown', e => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) bark(); });
+      ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, { passive: true, capture: true }));
+
+      function barkNow() {                    // devuelve true si ya pudo sonar
+        if (played) return true;
+        if (ctx && buffer && ctx.state === 'running') {
+          const s = ctx.createBufferSource(); s.buffer = buffer; s.connect(ctx.destination); s.start(0);
+          played = true; return true;
+        }
+        return false;
+      }
+      function barkFallback() {               // reproductor común: sirve en el primer toque del iPhone
+        if (played) return;
+        played = true;
+        try { el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+      }
+      // Al apoyar el dedo: si el audio ya estaba destrabado, ladra en ese mismo instante
+      link.addEventListener('pointerdown', e => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey) barkNow(); });
       link.addEventListener('click', e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // otra pestaña: sin sonido
         e.preventDefault();
-        bark();                                   // por si se entró con el teclado
-        setTimeout(() => { played = false; window.location.href = link.href; }, 450); // lo que dura el ladrido
+        if (!barkNow()) barkFallback();
+        setTimeout(() => { played = false; window.location.href = link.href; }, 480); // lo que dura el ladrido
       });
       window.addEventListener('pageshow', () => { played = false; }); // al volver con "atrás", que ladre de nuevo
     })();
