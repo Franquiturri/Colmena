@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACECC — Confían en nosotros — Colmena</title>
+  <meta name="description" content="ACECC, Asociación Civil Escuela Canina de Catástrofe: más de 30 años de búsqueda y rescate con perros. AMIA, Venezuela, Lanús." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #3D1508;      /* marrón de fondo */
+      --honey: #F0A020;     /* naranja miel */
+      --rust: #8B4010;
+      --cream: #F5EDD5;
+      --black: #160804;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --gap: clamp(12px, 1.4vw, 20px);
+      --pad: clamp(1.25rem, 4vw, 2.5rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    /* ── MENÚ (igual que la home) ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem var(--pad);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: rgba(22, 8, 4, 0.88);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    nav.has-bg::before { opacity: 1; }
+    .nav-logo {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-family: 'Space Mono', monospace; font-size: 1.25rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--honey);
+      text-decoration: none; line-height: 1;
+    }
+    .nav-logo img { width: 46px; transition: transform 0.4s var(--spring); }
+    .nav-logo:hover img { transform: rotate(-8deg); }
+    .nav-logo:active img { transform: scale(0.92); }
+    .nav-logo:focus-visible { outline: 1.5px solid var(--honey); outline-offset: 6px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; margin-left: auto; margin-right: 3rem; }
+    .nav-links a {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; opacity: 0.7; transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a[aria-current] { opacity: 1; color: var(--honey); }
+    .nav-links a:focus-visible { outline: 1.5px solid var(--honey); outline-offset: 4px; }
+    .nav-cta, .btn {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--dark); background: var(--honey); text-decoration: none;
+      padding: 0.65rem 1.4rem; display: inline-block;
+      transition: transform 0.3s var(--spring);
+    }
+    .nav-cta:hover, .btn:hover { transform: scale(1.04); }
+    .nav-cta:active, .btn:active { transform: scale(0.97); }
+    .nav-cta:focus-visible, .btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+    @media (max-width: 900px) { .nav-links { display: none; } }
+    @media (max-width: 520px) { .nav-logo span { display: none; } }
+
+    /* ── ENTRADA: nombre + logo ── */
+    .display {
+      font-family: 'Space Mono', monospace; font-weight: 700; text-transform: uppercase;
+      line-height: 1.02; letter-spacing: -0.03em;
+    }
+    .intro {
+      padding: clamp(8rem, 16vh, 10rem) var(--pad) clamp(3rem, 6vw, 5rem);
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2.5rem 4rem; align-items: center;
+    }
+    .kicker {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--honey); margin-bottom: 1.25rem;
+    }
+    .intro h1 { font-size: clamp(3.4rem, 12vw, 11rem); color: var(--cream); }
+    .intro .sub {
+      margin-top: 1.25rem; max-width: 34ch;
+      font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 600;
+      font-size: clamp(1.15rem, 2.1vw, 1.9rem); line-height: 1.2;
+    }
+    .intro .sub em { font-style: normal; color: var(--honey); }
+    .logo-card {
+      width: clamp(200px, 24vw, 340px); background: #fff; padding: 10px;
+      box-shadow: 0 1px 2px rgba(22, 8, 4, 0.4), 0 24px 50px -14px rgba(240, 160, 32, 0.28);
+      transform: rotate(2deg);
+    }
+
+    /* ── HISTORIA ── */
+    .story {
+      padding: clamp(4rem, 9vw, 7rem) var(--pad);
+      background: var(--cream); color: var(--black);
+      display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem 5rem;
+    }
+    .story h2 { font-size: clamp(2rem, 5vw, 4.6rem); }
+    .story h2 span { color: var(--rust); }
+    .story-text p { font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.7; }
+    .story-text p + p { margin-top: 1.2rem; }
+    .years {
+      display: flex; align-items: baseline; gap: 1rem; margin-top: 2.5rem;
+      padding-top: 2rem; border-top: 1px solid rgba(61, 21, 8, 0.2);
+    }
+    .years b { font-family: 'Space Mono', monospace; font-size: clamp(3rem, 7vw, 6rem); line-height: 1; color: var(--rust); }
+    .years span { font-size: 1rem; line-height: 1.4; max-width: 16ch; }
+
+    /* ── HITOS (línea de tiempo) ── */
+    .milestones { padding: clamp(5rem, 10vw, 8rem) var(--pad) 0; }
+    .milestones > h2 { font-size: clamp(2rem, 5vw, 4.6rem); color: var(--honey); margin-bottom: clamp(2rem, 4vw, 3rem); }
+    .timeline { list-style: none; border-top: 1px solid rgba(240, 160, 32, 0.25); }
+    .hito {
+      display: grid; grid-template-columns: minmax(7rem, 0.5fr) minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 1rem 3rem; align-items: baseline;
+      padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+      border-bottom: 1px solid rgba(240, 160, 32, 0.25);
+    }
+    .hito time { font-family: 'Space Mono', monospace; font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 700; color: var(--honey); }
+    .hito h3 { font-family: 'Space Mono', monospace; font-size: clamp(1.15rem, 1.8vw, 1.6rem); text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.15; }
+    .hito p { font-size: 1rem; line-height: 1.7; opacity: 0.85; }
+    .hito.destacado { background: linear-gradient(90deg, rgba(240, 160, 32, 0.08), transparent 70%); }
+    .others { margin-top: 2rem; font-size: 1rem; line-height: 1.7; opacity: 0.75; max-width: 70ch; }
+
+    /* ── RECONOCIMIENTOS ── */
+    .creds { padding: clamp(5rem, 10vw, 8rem) var(--pad) 0; }
+    .creds h2 { font-size: clamp(2rem, 5vw, 4.6rem); margin-bottom: 2rem; }
+    .creds ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+    .creds li {
+      background: var(--dark); padding: clamp(1.5rem, 3vw, 2.25rem);
+      box-shadow: 0 1px 2px rgba(22, 8, 4, 0.4), 0 18px 40px -16px rgba(139, 64, 16, 0.45);
+    }
+    .creds b { display: block; font-family: 'Space Mono', monospace; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--honey); margin-bottom: 0.5rem; }
+    .creds li span { font-size: 0.95rem; line-height: 1.6; opacity: 0.85; }
+
+    @media (max-width: 900px) {
+      .intro, .story { grid-template-columns: 1fr; }
+      .hito { grid-template-columns: 1fr; gap: 0.5rem; }
+      .creds ul { grid-template-columns: 1fr; }
+    }
+    /* Celular: todo el texto centrado, igual que en el inicio */
+    @media (max-width: 600px) {
+      .intro, .story, .milestones, .creds, .closing { text-align: center; }
+      .intro { justify-items: center; }
+      .intro .sub, .others { margin-left: auto; margin-right: auto; }
+      .years { justify-content: center; }
+      .closing { justify-content: center; }
+    }
+
+    /* ── CIERRE ── */
+    .closing {
+      margin-top: clamp(5rem, 11vw, 9rem);
+      padding: clamp(4rem, 9vw, 7rem) var(--pad);
+      background: var(--honey); color: var(--dark);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem;
+    }
+    .closing h2 { font-size: clamp(2rem, 5vw, 4.6rem); max-width: 14ch; }
+    .closing .btn { background: var(--dark); color: var(--honey); font-size: 0.9rem; padding: 1rem 1.8rem; }
+    .closing .btn:focus-visible { outline-color: var(--dark); }
+
+    footer {
+      padding: 2rem var(--pad); background: var(--black);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+      font-size: 0.8rem; opacity: 0.6;
+    }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--honey); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo" aria-label="Colmena, volver al inicio">
+      <img src="Assets/abeja-tinta-blanca.png" alt="" />
+      <span>Colmena</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">Nosotros</a></li>
+      <li><a href="servicios.html">Qué hacemos</a></li>
+      <li><a href="index.html#proceso">Proceso</a></li>
+    </ul>
+    <a href="index.html#contacto" class="nav-cta">Cotizá tu campaña →</a>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <div>
+        <p class="kicker">Confían en nosotros</p>
+        <h1 class="display">ACECC</h1>
+        <p class="sub">Escuela Canina de Catástrofe. <em>Perros y guías que buscan personas</em> cuando todo se viene abajo.</p>
+      </div>
+      <img class="logo-card" src="Assets/clientes/acecc.jpg" alt="Logo de ACECC, Asociación Civil Escuela Canina de Catástrofe" />
+    </header>
+
+    <section class="story" aria-labelledby="historia">
+      <h2 class="display" id="historia">Su<br/><span>historia</span></h2>
+      <div class="story-text">
+        <p>La Asociación Civil Escuela Canina de Catástrofe nació después del atentado a la AMIA. Se fundó el 13 de octubre de 1995 y desde entonces entrena perros junto a sus guías para encontrar personas desaparecidas: bajo escombros, en grandes áreas rurales, en avalanchas y en el agua.</p>
+        <p>Su fundador y presidente, Juan Carlos Lombardi, fue parte del primer binomio que buscó víctimas en la Argentina. Hoy la escuela forma perros para salvar vidas y también para localizar restos, y viaja a donde la llamen.</p>
+        <div class="years"><b>+30</b><span>años buscando y rescatando personas</span></div>
+      </div>
+    </section>
+
+    <section class="milestones" aria-labelledby="hitos">
+      <h2 class="display" id="hitos">Dónde estuvo</h2>
+      <ol class="timeline">
+        <li class="hito destacado">
+          <time datetime="1994-07-18">1994</time>
+          <h3>Atentado a la AMIA</h3>
+          <p>El perro Lupo y su guía, Juan Carlos Lombardi, buscaron víctimas entre los escombros durante las primeras horas, hasta que llegaron los equipos de rescate de Israel. De esa experiencia nació la escuela.</p>
+        </li>
+        <li class="hito">
+          <time datetime="1995-10-13">1995</time>
+          <h3>Nace ACECC</h3>
+          <p>Se funda la Asociación Civil Escuela Canina de Catástrofe, en Barracas, Ciudad de Buenos Aires.</p>
+        </li>
+        <li class="hito destacado">
+          <time datetime="2026-06">2026</time>
+          <h3>Terremoto en Venezuela</h3>
+          <p>Viajó con 10 rescatistas y 9 perros a Caracas, a pedido de los bomberos de la Universidad Santa María. Trabajaron en estructuras colapsadas y encontraron a cinco personas con vida, entre ellas dos chicos.</p>
+        </li>
+        <li class="hito destacado">
+          <time datetime="2026-11">2026</time>
+          <h3>Explosión en Lanús</h3>
+          <p>Participó de la búsqueda tras la explosión de gas en Remedios de Escalada, en la zona sur del conurbano.</p>
+        </li>
+      </ol>
+      <p class="others">También salió a buscar personas tras los terremotos de Ecuador (2016) y México (2017), y en las inundaciones de Petrópolis, Brasil (2022).</p>
+    </section>
+
+    <section class="creds" aria-labelledby="reconocimientos">
+      <h2 class="display" id="reconocimientos">Reconocida por</h2>
+      <ul>
+        <li><b>IRO</b><span>Organización Internacional de Perros de Rescate. Sus perros tienen certificación internacional para buscar personas con vida.</span></li>
+        <li><b>FCI</b><span>Federación Cinológica Internacional. Entrena y certifica con sus protocolos.</span></li>
+        <li><b>Protección Civil</b><span>Ministerio de Seguridad de la Nación: organización nacional de perros de búsqueda y rescate.</span></li>
+      </ul>
+    </section>
+
+    <section class="closing">
+      <h2 class="display">¿Tu marca también?</h2>
+      <a href="index.html#contacto" class="btn">Cotizá tu campaña</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Colmena · Buenos Aires, Argentina</span>
+    <a href="index.html">Volver al inicio</a>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    const onScroll = () => nav.classList.toggle('has-bg', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
