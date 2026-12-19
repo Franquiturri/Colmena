@@ -1761,7 +1761,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // otra pestaña: sin sonido
         e.preventDefault();
         bark();                                   // por si se entró con el teclado
-        setTimeout(() => { played = false; window.location.href = link.href; }, 650);
+        setTimeout(() => { played = false; window.location.href = link.href; }, 450); // lo que dura el ladrido
       });
       window.addEventListener('pageshow', () => { played = false; }); // al volver con "atrás", que ladre de nuevo
     })();
