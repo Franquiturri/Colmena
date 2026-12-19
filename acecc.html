@@ -99,10 +99,13 @@
       transform: rotate(2deg);
     }
 
+    /* ── PARTE CLARA (historia + hitos + reconocimientos, de corrido) ── */
+    .cream { background: var(--cream); color: var(--black); padding-bottom: clamp(5rem, 10vw, 8rem); }
+    .cream + .closing { margin-top: 0; }
+
     /* ── HISTORIA ── */
     .story {
-      padding: clamp(4rem, 9vw, 7rem) var(--pad);
-      background: var(--cream); color: var(--black);
+      padding: clamp(4rem, 9vw, 7rem) var(--pad) 0;
       display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem 5rem;
     }
     .story h2 { font-size: clamp(2rem, 5vw, 4.6rem); }
@@ -118,18 +121,18 @@
 
     /* ── HITOS (línea de tiempo) ── */
     .milestones { padding: clamp(5rem, 10vw, 8rem) var(--pad) 0; }
-    .milestones > h2 { font-size: clamp(2rem, 5vw, 4.6rem); color: var(--honey); margin-bottom: clamp(2rem, 4vw, 3rem); }
-    .timeline { list-style: none; border-top: 1px solid rgba(240, 160, 32, 0.25); }
+    .milestones > h2 { font-size: clamp(2rem, 5vw, 4.6rem); color: var(--rust); margin-bottom: clamp(2rem, 4vw, 3rem); }
+    .timeline { list-style: none; border-top: 1px solid rgba(61, 21, 8, 0.2); }
     .hito {
       display: grid; grid-template-columns: minmax(7rem, 0.5fr) minmax(0, 1fr) minmax(0, 1.4fr);
       gap: 1rem 3rem; align-items: baseline;
       padding: clamp(1.75rem, 3vw, 2.5rem) 0;
-      border-bottom: 1px solid rgba(240, 160, 32, 0.25);
+      border-bottom: 1px solid rgba(61, 21, 8, 0.2);
     }
-    .hito time { font-family: 'Space Mono', monospace; font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 700; color: var(--honey); }
+    .hito time { font-family: 'Space Mono', monospace; font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 700; color: var(--rust); }
     .hito h3 { font-family: 'Space Mono', monospace; font-size: clamp(1.15rem, 1.8vw, 1.6rem); text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.15; }
     .hito p { font-size: 1rem; line-height: 1.7; opacity: 0.85; }
-    .hito.destacado { background: linear-gradient(90deg, rgba(240, 160, 32, 0.08), transparent 70%); }
+    .hito.destacado { background: linear-gradient(90deg, rgba(240, 160, 32, 0.16), transparent 70%); }
     .others { margin-top: 2rem; font-size: 1rem; line-height: 1.7; opacity: 0.75; max-width: 70ch; }
 
     /* ── RECONOCIMIENTOS ── */
@@ -137,7 +140,7 @@
     .creds h2 { font-size: clamp(2rem, 5vw, 4.6rem); margin-bottom: 2rem; }
     .creds ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
     .creds li {
-      background: var(--dark); padding: clamp(1.5rem, 3vw, 2.25rem);
+      background: var(--dark); color: var(--cream); padding: clamp(1.5rem, 3vw, 2.25rem);
       box-shadow: 0 1px 2px rgba(22, 8, 4, 0.4), 0 18px 40px -16px rgba(139, 64, 16, 0.45);
     }
     .creds b { display: block; font-family: 'Space Mono', monospace; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--honey); margin-bottom: 0.5rem; }
@@ -207,6 +210,7 @@
       <img class="logo-card" src="Assets/clientes/acecc.jpg" alt="Logo de ACECC, Asociación Civil Escuela Canina de Catástrofe" />
     </header>
 
+    <div class="cream"> <!-- fondo claro de corrido: historia, hitos y reconocimientos -->
     <section class="story" aria-labelledby="historia">
       <h2 class="display" id="historia">Su<br/><span>historia</span></h2>
       <div class="story-text">
@@ -251,6 +255,7 @@
         <li><b>Protección Civil</b><span>Ministerio de Seguridad de la Nación: organización nacional de perros de búsqueda y rescate.</span></li>
       </ul>
     </section>
+    </div>
 
     <section class="closing">
       <h2 class="display">¿Tu marca también?</h2>
