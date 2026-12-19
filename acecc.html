@@ -123,6 +123,8 @@
     }
     .story h2 { font-size: clamp(2rem, 5vw, 4.6rem); }
     .story h2 { white-space: nowrap; }          /* "Su historia" en una sola línea */
+    /* El texto arranca exactamente a la altura de "Su historia": se recorta el espacio de arriba de las letras */
+    .story h2, .story-text p:first-child { text-box: trim-start cap alphabetic; }
     .story h2 span { color: var(--rust); }
     /* Logo de arriba: lleva a la web de ACECC */
     .logo-link { display: block; transition: transform 0.4s var(--spring); }
@@ -258,8 +260,8 @@
         </a>
       </div>
       <div class="story-text">
-        <p>La Asociación Civil Escuela Canina de Catástrofe nació después del atentado a la AMIA. Se fundó el 13 de octubre de 1995 y desde entonces entrena perros junto a sus guías para encontrar personas desaparecidas: bajo escombros, en grandes áreas rurales, en avalanchas y en el agua.</p>
-        <p>Su fundador y presidente, Juan Carlos Lombardi, fue parte del primer binomio que buscó víctimas en la Argentina. Hoy la escuela forma perros para salvar vidas y también para localizar restos, y viaja a donde la llamen.</p>
+        <p>ACECC, la Asociación Civil Escuela Canina de Catástrofe, nació luego del atentado a la AMIA. Se fundó el 13 de octubre de 1995 y desde entonces se dedica al entrenamiento con el objetivo de encontrar personas desaparecidas: en escombros, áreas rurales, avalanchas y agua.</p>
+        <p>Su fundador y presidente, Juan Carlos Lombardi, fue el primer binomio que buscó víctimas en la Argentina bajo ACECC. Hoy la escuela forma caninos y personas con el objetivo de salvar vidas y encontrar a quien más lo necesite.</p>
         <div class="years"><b>+30</b><span>años buscando y rescatando personas</span></div>
       </div>
     </section>
