@@ -108,6 +108,13 @@
     /* ── PARTE CLARA (historia + hitos + reconocimientos, de corrido) ── */
     .cream { background: var(--cream); color: var(--black); padding-bottom: clamp(5rem, 10vw, 8rem); }
     .cream + .closing { margin-top: 0; }
+    /* Crédito de la foto: chico y gris, pero legible */
+    .photo-credit {
+      padding: clamp(3rem, 6vw, 4.5rem) var(--pad) 0;
+      font-size: 0.8rem; line-height: 1.5; color: rgba(22, 8, 4, 0.55);
+    }
+    .photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .photo-credit a:hover, .photo-credit a:focus-visible { color: var(--rust); }
 
     /* ── HISTORIA ── */
     .story {
@@ -183,6 +190,7 @@
       .intro, .story, .milestones, .creds, .closing { text-align: center; }
       .intro { justify-items: center; }
       .intro .sub, .intro .sub2, .others, .tano { margin-left: auto; margin-right: auto; }
+      .photo-credit { text-align: center; }
       .years { justify-content: center; }
       .closing { justify-content: center; }
     }
@@ -291,6 +299,7 @@
         <li><b>Protección Civil</b><span>Ministerio de Seguridad de la Nación: organización nacional de perros de búsqueda y rescate.</span></li>
       </ul>
     </section>
+    <p class="photo-credit">Foto de la AMIA (1994): Archivo Atlántida / Revista GENTE, publicada en <a href="https://www.infobae.com/gente/personajes/2019/07/18/a-25-anos-del-atentado-a-la-amia-la-conmovedora-historia-de-un-rescate-imposible/" target="_blank" rel="noopener">Infobae</a>. Todos los derechos pertenecen a sus autores.</p>
     </div>
 
     <section class="closing">
