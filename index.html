@@ -1722,6 +1722,26 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       setup();
     })();
 
+    // ── LOGO DE ACECC: LADRA AL TOCARLO Y DESPUÉS ABRE SU PÁGINA ──
+    // Es el único sonido de la página: solo suena en este momento.
+    (function () {
+      const link = document.querySelector('.cliente-link');
+      if (!link) return;
+      const guau = new Audio('Assets/sonidos/ladrido.mp3');
+      guau.preload = 'auto';
+      link.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // abrir en otra pestaña: sin sonido
+        e.preventDefault();
+        const go = () => { window.location.href = link.href; };
+        try {
+          guau.currentTime = 0;
+          const p = guau.play();
+          if (p && p.catch) p.catch(go); // si el celu no deja reproducir, entra igual
+        } catch (err) { go(); return; }
+        setTimeout(go, 800); // deja escuchar el "guau, guau" y entra
+      });
+    })();
+
     // ── TÍTULO DEL HERO A TODO EL ANCHO ──
     // Ajusta el tamaño para que la línea más larga llegue justo de margen a margen.
     (function () {
