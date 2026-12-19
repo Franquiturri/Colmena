@@ -82,6 +82,10 @@
       display: grid; grid-template-columns: minmax(0, 1fr) auto;
       gap: 2.5rem 4rem; align-items: center;
     }
+    /* En compu el logo va pegado al texto (a una distancia fija), no contra el borde derecho */
+    @media (min-width: 901px) {
+      .intro { grid-template-columns: minmax(0, max-content) auto; justify-content: start; column-gap: clamp(4rem, 10vw, 10rem); }
+    }
     .kicker {
       font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 0.25em;
       text-transform: uppercase; color: var(--honey); margin-bottom: 1.25rem;
