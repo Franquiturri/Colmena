@@ -115,7 +115,28 @@
       display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem 5rem;
     }
     .story h2 { font-size: clamp(2rem, 5vw, 4.6rem); }
+    .story h2 { white-space: nowrap; }          /* "Su historia" en una sola línea */
     .story h2 span { color: var(--rust); }
+    /* Logo de arriba: lleva a la web de ACECC */
+    .logo-link { display: block; transition: transform 0.4s var(--spring); }
+    .logo-link:hover { transform: translateY(-4px); }
+    .logo-link:active { transform: scale(0.98); }
+    .logo-link:focus-visible { outline: 3px solid var(--honey); outline-offset: 6px; }
+    /* Foto de Tano en la AMIA, con link a la nota de Infobae */
+    .tano {
+      position: relative; display: block; overflow: hidden; margin-top: 2.5rem;
+      max-width: 30rem; aspect-ratio: 363 / 355;
+      box-shadow: 0 1px 2px rgba(61, 21, 8, 0.25), 0 20px 44px -16px rgba(61, 21, 8, 0.45);
+    }
+    .tano img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--spring); }
+    .tano::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0) 45%); }
+    .tano-caption {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+      padding: 1rem 1.1rem; font-size: 0.95rem; line-height: 1.4;
+      color: rgba(235, 235, 235, 0.78);           /* gris, un poco translúcido */
+    }
+    .tano:hover img { transform: scale(1.04); }
+    .tano:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
     .story-text p { font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.7; }
     .story-text p + p { margin-top: 1.2rem; }
     .years {
@@ -161,7 +182,7 @@
     @media (max-width: 600px) {
       .intro, .story, .milestones, .creds, .closing { text-align: center; }
       .intro { justify-items: center; }
-      .intro .sub, .intro .sub2, .others { margin-left: auto; margin-right: auto; }
+      .intro .sub, .intro .sub2, .others, .tano { margin-left: auto; margin-right: auto; }
       .years { justify-content: center; }
       .closing { justify-content: center; }
     }
@@ -214,12 +235,20 @@
         <p class="sub"><em>Cuando cada segundo cuenta, ellos están ahí.</em></p>
         <p class="sub2">ACECC es la asociación civil de búsqueda y rescate con Binomios K9 más grande del país.</p>
       </div>
-      <img class="logo-card" src="Assets/clientes/acecc.jpg" alt="Logo de ACECC, Asociación Civil Escuela Canina de Catástrofe" />
+      <a class="logo-link" href="https://www.acecc.org.ar/" target="_blank" rel="noopener" aria-label="Ir a la web de ACECC (se abre en otra pestaña)">
+        <img class="logo-card" src="Assets/clientes/acecc.jpg" alt="Logo de ACECC, Asociación Civil Escuela Canina de Catástrofe" />
+      </a>
     </header>
 
     <div class="cream"> <!-- fondo claro de corrido: historia, hitos y reconocimientos -->
     <section class="story" aria-labelledby="historia">
-      <h2 class="display" id="historia">Su<br/><span>historia</span></h2>
+      <div class="story-left">
+        <h2 class="display" id="historia">Su <span>historia</span></h2>
+        <a class="tano" href="https://www.infobae.com/gente/personajes/2019/07/18/a-25-anos-del-atentado-a-la-amia-la-conmovedora-historia-de-un-rescate-imposible/" target="_blank" rel="noopener" aria-label="Leer en Infobae la historia del rescate en la AMIA (se abre en otra pestaña)">
+          <img src="Assets/clientes/acecc-tano-amia.jpg" alt="Tano y su perro buscando sobrevivientes entre los escombros de la AMIA" loading="lazy" />
+          <span class="tano-caption">Tano, el dueño de ACECC, luego del atentado.</span>
+        </a>
+      </div>
       <div class="story-text">
         <p>La Asociación Civil Escuela Canina de Catástrofe nació después del atentado a la AMIA. Se fundó el 13 de octubre de 1995 y desde entonces entrena perros junto a sus guías para encontrar personas desaparecidas: bajo escombros, en grandes áreas rurales, en avalanchas y en el agua.</p>
         <p>Su fundador y presidente, Juan Carlos Lombardi, fue parte del primer binomio que buscó víctimas en la Argentina. Hoy la escuela forma perros para salvar vidas y también para localizar restos, y viaja a donde la llamen.</p>
