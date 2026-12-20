@@ -127,6 +127,14 @@
     }
     .story h2 { font-size: clamp(2rem, 5vw, 4.6rem); }
     .story h2 { white-space: nowrap; }          /* "Su historia" en una sola línea */
+    /* En compu: "Su historia" arriba de todo, y debajo la foto y el texto arrancando a la misma altura */
+    @media (min-width: 901px) {
+      .story { padding-top: 0.75rem; row-gap: 2.5rem; }
+      .story-left { display: contents; }
+      .story h2 { grid-column: 1; grid-row: 1; text-box: trim-both cap alphabetic; }
+      .story .tano { grid-column: 1; grid-row: 2; margin-top: 0; align-self: start; }
+      .story-text { grid-column: 2; grid-row: 2; }
+    }
     /* El texto arranca exactamente a la altura de "Su historia": se recorta el espacio de arriba de las letras */
     .story h2, .story-text p:first-child { text-box: trim-start cap alphabetic; }
     .story h2 span { color: var(--rust); }
