@@ -840,48 +840,50 @@
     @keyframes beeBuzz { from { transform: scaleX(1); } to { transform: scaleX(0.93); } }  /* aleteo */
     @media (max-width: 600px) { .bee-fly { width: 50px; } }
     /* Los pasos aparecen cuando la abeja llega a su altura */
-    .step.fly-pending { opacity: 0; transform: translateY(28px); }
-    .step.fly-shown {
-      transition: background 0.25s, opacity 0.7s ease-out, transform 0.9s cubic-bezier(0.22, 1.25, 0.36, 1);
-    }
+    .step.fly-pending { opacity: 0; transform: translateX(-48px); }
+    .step.fly-pending:nth-child(even) { transform: translateX(48px); }
+    .step.fly-shown { transition: opacity 0.9s ease-out, transform 1.1s cubic-bezier(0.22, 1.2, 0.36, 1); }
+    /* Pasos sueltos en un espacio vacío, alternando izquierda y derecha; la abeja vuela entre ellos */
     .proceso-steps {
-      margin-top: 4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      border-top: 1px solid rgba(240, 160, 32, 0.15);
+      margin-top: clamp(4rem, 8vw, 7rem);
+      display: flex; flex-direction: column;
+      gap: clamp(7rem, 17vh, 11rem);
+      padding-bottom: clamp(4rem, 8vw, 7rem);
     }
-    .step {
-      display: grid;
-      grid-template-columns: 80px 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-      padding: 2.5rem 0;
-      border-bottom: 1px solid rgba(240, 160, 32, 0.15);
-      transition: background 0.25s;
-      cursor: none;
-    }
-    .step:hover { background: rgba(240, 160, 32, 0.04); padding-left: 1rem; }
+    .step { width: min(34%, 30rem); cursor: none; }
+    .step:nth-child(even) { margin-left: auto; }
     .step-num {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--green-neon);
-      letter-spacing: 0.15em;
+      display: block; margin-bottom: 0.9rem;
+      font-family: 'Space Mono', monospace; font-size: 0.8rem;
+      color: var(--green-neon); letter-spacing: 0.15em;
     }
     .step-name {
-      font-family: 'Space Mono', monospace;
-      font-size: 1.5rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
-      color: var(--off-white);
+      display: block;
+      font-family: 'Space Mono', monospace; font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;
+      text-transform: uppercase; color: var(--off-white);
     }
-    .step-desc {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--off-white);
-      opacity: 0.5;
+    .step-desc, .step-short {
+      display: block; margin-top: 1.1rem;
+      font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.7;
+      color: var(--off-white); opacity: 0.75;
     }
+    .step-short { display: none; }              /* versión corta: solo en celular */
+    @media (max-width: 600px) {
+      .step { width: 74%; text-align: left; }
+      .step-desc { display: none; }
+      .step-short { display: block; font-size: 1rem; }
+    }
+    /* Escritura de la descripción, letra por letra */
+    .tw { position: relative; }
+    .tw-ghost { visibility: hidden; }           /* reserva el lugar para que nada salte */
+    .tw-typed { position: absolute; inset: 0; }
+    .tw-typed.typing::after {
+      content: ''; display: inline-block; width: 0.55ch; height: 1.05em; margin-left: 2px;
+      vertical-align: -0.15em; background: var(--green-neon); animation: twCaret 0.8s steps(1) infinite;
+    }
+    @keyframes twCaret { 50% { opacity: 0; } }
+    .tw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* ── CTA SECTION ── */
     #contacto {
@@ -1153,8 +1155,6 @@
       .service-card { border-right: none; border-bottom: 1px solid rgba(28,229,133,0.15); }
       .formatos-intro { grid-template-columns: 1fr; }
       .formatos-list { grid-template-columns: 1fr 1fr; }
-      .step { grid-template-columns: 60px 1fr; }
-      .step-desc { display: none; }
       .footer-top { flex-direction: column; gap: 2.5rem; }
       .footer-nav { grid-template-columns: repeat(2, 1fr); }
       .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
@@ -1187,7 +1187,6 @@
       .nav-cta { font-size: 0.6rem; padding: 0.5rem 0.9rem; }
     }
 
-    .step-short { display: none; } /* versión corta: solo se usa en celular */
 
     /* ── SOLO CELULAR: todo el texto centrado (en compu no cambia nada) ── */
     @media (max-width: 600px) {
@@ -1195,37 +1194,6 @@
       /* Confían en nosotros */
       .clientes-logos { justify-content: center; padding-left: 0; }
       .cliente { margin: 0 auto; }
-      /* Cómo trabajamos: número arriba y nombre abajo, centrados */
-      .step { grid-template-columns: 1fr; justify-items: center; gap: 0.5rem; padding: 1.75rem 0; }
-      .step:hover { padding-left: 0; }
-      /* Cómo trabajamos: al tocar un paso se despliega una descripción corta */
-      .step { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-      .step:focus-visible { outline: 2px solid var(--green-neon); outline-offset: -2px; }
-      .step-name::after {            /* pista de que se puede tocar */
-        content: '+';
-        display: inline-block;
-        margin-left: 0.6rem;
-        color: var(--green-neon);
-        font-weight: 400;
-        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-      .step.is-open .step-name::after { transform: rotate(45deg); }
-      .step.is-open { background: rgba(240, 160, 32, 0.06); }
-      .step-short {
-        display: grid;
-        grid-template-rows: 0fr;
-        opacity: 0;
-        transition: grid-template-rows 0.4s ease, opacity 0.3s ease;
-      }
-      .step-short > span {
-        overflow: hidden;
-        font-size: 0.95rem;
-        line-height: 1.6;
-        color: var(--off-white);
-        opacity: 0.75;
-        max-width: 30ch;
-      }
-      .step.is-open .step-short { grid-template-rows: 1fr; opacity: 1; }
       /* Hablemos por WhatsApp */
       .form-left { align-items: center; }
       .contacto-btn { align-self: center; }
@@ -1729,40 +1697,6 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       prepare(vids[1], upcoming());   // y el segundo se va cargando de entrada
     })();
 
-    // ── SOLO CELULAR: PASOS DE "CÓMO TRABAJAMOS" QUE SE DESPLIEGAN AL TOCARLOS ──
-    // Se abre uno a la vez; al seguir scrolleando se vuelve a cerrar solo.
-    (function () {
-      const mq = window.matchMedia('(max-width: 600px)');
-      const steps = [...document.querySelectorAll('#proceso .step')];
-      if (!steps.length) return;
-      let openY = null;
-      function closeAll() {
-        steps.forEach(s => { s.classList.remove('is-open'); if (mq.matches) s.setAttribute('aria-expanded', 'false'); });
-        openY = null;
-      }
-      function setup() {
-        steps.forEach(s => {
-          if (mq.matches) { s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); s.setAttribute('aria-expanded', 'false'); }
-          else { s.removeAttribute('role'); s.removeAttribute('tabindex'); s.removeAttribute('aria-expanded'); s.classList.remove('is-open'); }
-        });
-      }
-      function toggle(s) {
-        if (!mq.matches) return;
-        const willOpen = !s.classList.contains('is-open');
-        closeAll();
-        if (willOpen) { s.classList.add('is-open'); s.setAttribute('aria-expanded', 'true'); openY = window.scrollY; }
-      }
-      steps.forEach(s => {
-        s.addEventListener('click', () => toggle(s));
-        s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(s); } });
-      });
-      window.addEventListener('scroll', () => {
-        if (openY !== null && Math.abs(window.scrollY - openY) > 60) closeAll(); // seguís scrolleando: se guarda
-      }, { passive: true });
-      mq.addEventListener ? mq.addEventListener('change', setup) : mq.addListener(setup);
-      setup();
-    })();
-
     // ── LOGO DE ACECC: LADRA AL TOCARLO Y DESPUÉS ABRE SU PÁGINA ──
     // Es el único sonido de la página. Funciona también en iPhone (incluso en modo silencio):
     // - el sonido queda cargado desde que abre la página;
@@ -1993,12 +1927,39 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       const bee = wrap.querySelector('.bee-fly');
       steps.forEach(s => s.classList.add('fly-pending'));
 
+      // Descripciones: se preparan para escribirse letra por letra cuando aparece el paso
+      const descs = steps.map(s => [...s.querySelectorAll('.step-desc, .step-short')].map(el => {
+        const full = el.textContent.trim().replace(/\s+/g, ' ');
+        el.textContent = '';
+        el.classList.add('tw');
+        const sr = document.createElement('span'); sr.className = 'tw-sr'; sr.textContent = full;
+        const ghost = document.createElement('span'); ghost.className = 'tw-ghost'; ghost.textContent = full; ghost.setAttribute('aria-hidden', 'true');
+        const typed = document.createElement('span'); typed.className = 'tw-typed'; typed.setAttribute('aria-hidden', 'true');
+        el.append(sr, ghost, typed);
+        return { full, typed };
+      }));
+      function typeIn(i) {
+        descs[i].forEach(({ full, typed }) => {
+          let n = 0;
+          typed.classList.add('typing');
+          setTimeout(function step() {
+            n = Math.min(full.length, n + 1 + (Math.random() < 0.25 ? 1 : 0));
+            typed.textContent = full.slice(0, n);
+            if (n < full.length) setTimeout(step, 12 + Math.random() * 16);
+            else setTimeout(() => typed.classList.remove('typing'), 1400);
+          }, 450);                                      // arranca cuando el paso ya está apareciendo
+        });
+      }
+
       let pts = [], total = 0, cur = 0, built = false, running = false, visible = false;
       const N = 500;
 
-      function rel(el) {
+      function rel(el) {                        // posición sin contar el corrimiento de la animación de entrada
         const r = el.getBoundingClientRect(), b = sec.getBoundingClientRect();
-        return { l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, b: r.bottom - b.top, w: r.width, h: r.height };
+        const tf = getComputedStyle(el).transform;
+        const m = tf && tf !== 'none' ? new DOMMatrixReadOnly(tf) : { m41: 0, m42: 0 };
+        const l = r.left - b.left - m.m41, t = r.top - b.top - m.m42;
+        return { l, t, r: l + r.width, b: t + r.height, w: r.width, h: r.height };
       }
       function smooth(p) {                      // curva suave que pasa por todos los puntos
         let d = `M${p[0].x},${p[0].y}`;
@@ -2011,27 +1972,14 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       function build() {
         const W = sec.clientWidth, H = sec.offsetHeight, bw = bee.offsetWidth;
         if (!W || !steps.length) return;
-        const box = rel(steps[0]);
-        const names = steps.map(s => {          // ancho real del texto (la celda ocupa toda la columna)
-          const rg = document.createRange(); rg.selectNodeContents(s.querySelector('.step-name'));
-          const r = rg.getBoundingClientRect(), b = sec.getBoundingClientRect();
-          return { l: r.left - b.left, r: r.right - b.left };
-        });
-        const descs = steps.map(s => s.querySelector('.step-desc')).filter(d => d.offsetParent).map(rel);
-        let xa, xb;
-        if (W <= 600) {                          // celular: va de un margen al otro, por detrás de los textos
-          xa = box.l + bw * 0.3; xb = box.r - bw * 0.3;
-        } else {                                 // compu: en el espacio libre entre el nombre y la descripción
-          const nr = Math.max(...names.map(n => n.r));
-          const dl = descs.length ? Math.min(...descs.map(d => d.l)) : box.r;
-          xa = nr + bw * 0.9; xb = dl - bw * 0.9;
-          if (xb - xa < bw) { const m = (nr + dl) / 2; xa = m - bw / 2; xb = m + bw / 2; }
-        }
         const t = rel(title);
         const p = [{ x: t.l + Math.min(t.w, W * 0.5) * 0.45, y: t.t + t.h * 0.55 }];   // escondida detrás del título
-        steps.forEach((s, i) => { const r = rel(s); p.push({ x: i % 2 ? xa : xb, y: r.t + r.h / 2 }); });
+        steps.forEach((s, i) => {                // pasa al lado de cada paso, del lado del espacio vacío
+          const r = rel(s), off = Math.max(bw * 0.95 + 16, W * 0.06);
+          p.push({ x: i % 2 ? r.l - off : r.r + off, y: r.t + r.h * 0.45 });
+        });
         const last = rel(steps[steps.length - 1]);
-        p.push({ x: (xa + xb) / 2, y: Math.min(H - bw * 0.6, last.b + (H - last.b) * 0.55) });
+        p.push({ x: W / 2, y: Math.min(H - bw * 0.6, last.b + (H - last.b) * 0.5) });
         const d = smooth(p);
         svg.setAttribute('width', W); svg.setAttribute('height', H);
         svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -2068,19 +2016,20 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         bee.style.opacity = Math.min(1, cur / 24);
         mask.style.strokeDashoffset = total - cur;
         const vh = window.innerHeight;
-        steps.forEach(s => {
+        steps.forEach((s, i) => {
           if (!s.classList.contains('fly-pending')) return;
           const r = s.getBoundingClientRect();
           const sy = r.top - sec.getBoundingClientRect().top + r.height * 0.25;
           if (p.y >= sy || r.bottom < vh * 0.15) {          // la abeja llegó (o ya lo pasaste de largo)
             s.classList.add('fly-shown');
             s.classList.remove('fly-pending');
+            typeIn(i);
           }
         });
       }
       function tick() {
         const tgt = targetLen();
-        cur += (tgt - cur) * 0.12;
+        cur += (tgt - cur) * 0.045;               // vuelo tranquilo: se toma su tiempo para alcanzarte
         if (Math.abs(tgt - cur) < 0.4) cur = tgt;
         render();
         if (cur !== tgt) requestAnimationFrame(tick); else running = false;
@@ -2090,8 +2039,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         const now = performance.now();
         if (now - lastCheck > 400) {             // si cambió el diseño (fuentes, ancho), se recalcula la curva
           lastCheck = now;
-          const d = steps[0].querySelector('.step-desc').getBoundingClientRect();
-          const sig = sec.offsetWidth + '|' + sec.offsetHeight + '|' + Math.round(d.left - sec.getBoundingClientRect().left) + '|' + title.offsetWidth;
+          const sig = sec.offsetWidth + '|' + sec.offsetHeight + '|' + steps.map(s => s.offsetTop + ':' + s.offsetHeight).join(',') + '|' + title.offsetWidth;
           if (built && sig !== lastSig) { lastSig = sig; build(); return; }
           lastSig = sig;
         }
