@@ -820,7 +820,30 @@
     }
 
     /* ── PROCESO ── */
-    #proceso { background: var(--green-dark); }
+    #proceso { background: var(--green-dark); position: relative; }
+
+    /* Abeja que sale de atrás de "Cómo trabajamos" y acompaña el scroll dejando una estela punteada */
+    #proceso > *:not(.bee-flight) { position: relative; z-index: 1; }   /* textos por encima de la abeja */
+    .bee-flight { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .bee-trail { position: absolute; left: 0; top: 0; overflow: visible; }
+    .trail-line {
+      fill: none; stroke: var(--green-neon); stroke-width: 2.2; stroke-linecap: round;
+      stroke-dasharray: 1 10; opacity: 0.6;
+    }
+    .trail-reveal { fill: none; stroke: #fff; stroke-width: 10; }
+    .bee-fly {
+      position: absolute; left: 0; top: 0; width: clamp(68px, 7vw, 112px);
+      opacity: 0; will-change: transform, opacity;
+      filter: drop-shadow(0 10px 14px rgba(20, 6, 2, 0.45));
+    }
+    .bee-fly img { display: block; width: 100%; height: auto; transform-origin: 50% 58%; animation: beeBuzz 0.11s ease-in-out infinite alternate; }
+    @keyframes beeBuzz { from { transform: scaleX(1); } to { transform: scaleX(0.93); } }  /* aleteo */
+    @media (max-width: 600px) { .bee-fly { width: 50px; } }
+    /* Los pasos aparecen cuando la abeja llega a su altura */
+    .step.fly-pending { opacity: 0; transform: translateY(28px); }
+    .step.fly-shown {
+      transition: background 0.25s, opacity 0.7s ease-out, transform 0.9s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
     .proceso-steps {
       margin-top: 4rem;
       display: flex;
@@ -1388,35 +1411,39 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
 
   <!-- PROCESO -->
   <section id="proceso">
+    <div class="bee-flight" aria-hidden="true">
+      <svg class="bee-trail"><defs><mask id="beeTrailMask" maskUnits="userSpaceOnUse"><path class="trail-reveal" /></mask></defs><path class="trail-line" mask="url(#beeTrailMask)" /></svg>
+      <div class="bee-fly"><img src="Assets/abeja-arriba.webp" alt="" decoding="async" /></div>
+    </div>
     <p class="section-label reveal">01 — Proceso</p>
     <h2 class="section-title reveal">Cómo<br/>trabajamos.</h2>
 
     <div class="proceso-steps">
-      <div class="step reveal">
+      <div class="step">
         <span class="step-num">01</span>
         <span class="step-name">Brief</span>
         <span class="step-short"><span>Colmena y tu marca se conocen.</span></span>
         <span class="step-desc">Entendemos tu marca, objetivos, presupuesto y plazo para diseñar la estrategia adecuada.</span>
       </div>
-      <div class="step reveal">
+      <div class="step">
         <span class="step-num">02</span>
         <span class="step-name">Estrategia</span>
         <span class="step-short"><span>Elegimos los canales justos, en digital y en la calle.</span></span>
         <span class="step-desc">Definimos el mix de canales ideal — digital y exterior — con proyecciones de alcance, frecuencia y ROI esperado.</span>
       </div>
-      <div class="step reveal">
+      <div class="step">
         <span class="step-num">03</span>
         <span class="step-name">Creatividad</span>
         <span class="step-short"><span>Creamos las piezas para cada canal.</span></span>
         <span class="step-desc">Desarrollamos piezas adaptadas a cada canal: creatividades digitales, gráficas para vía pública e intervenciones urbanas.</span>
       </div>
-      <div class="step reveal">
+      <div class="step">
         <span class="step-num">04</span>
         <span class="step-name">Activación</span>
         <span class="step-short"><span>Lanzamos la campaña online y en vía pública.</span></span>
         <span class="step-desc">Lanzamos campañas digitales y ejecutamos la instalación de soportes en vía pública con control de calidad total.</span>
       </div>
-      <div class="step reveal">
+      <div class="step">
         <span class="step-num">05</span>
         <span class="step-name">Optimización</span>
         <span class="step-short"><span>Medimos, ajustamos y te mostramos los resultados.</span></span>
@@ -1947,6 +1974,138 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       const url = `https://wa.me/541132601574?text=${encodeURIComponent(texto)}`;
       window.open(url, '_blank');
     }
+  </script>
+  <script>
+    // ── "CÓMO TRABAJAMOS": LA ABEJA SALE DE ATRÁS DEL TÍTULO Y TE ACOMPAÑA AL BAJAR ──
+    // Vuela por una curva que zigzaguea entre los pasos, dibujando una estela punteada.
+    // Cada paso aparece (fade in) cuando la abeja llega a su altura. No depende de GSAP.
+    (function () {
+      const sec = document.getElementById('proceso');
+      const wrap = sec && sec.querySelector('.bee-flight');
+      if (!wrap) return;
+      const steps = [...sec.querySelectorAll('.step')];
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { wrap.remove(); return; }
+
+      const title = sec.querySelector('.section-title');
+      const svg = wrap.querySelector('.bee-trail');
+      const line = wrap.querySelector('.trail-line');
+      const mask = wrap.querySelector('.trail-reveal');
+      const bee = wrap.querySelector('.bee-fly');
+      steps.forEach(s => s.classList.add('fly-pending'));
+
+      let pts = [], total = 0, cur = 0, built = false, running = false, visible = false;
+      const N = 500;
+
+      function rel(el) {
+        const r = el.getBoundingClientRect(), b = sec.getBoundingClientRect();
+        return { l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, b: r.bottom - b.top, w: r.width, h: r.height };
+      }
+      function smooth(p) {                      // curva suave que pasa por todos los puntos
+        let d = `M${p[0].x},${p[0].y}`;
+        for (let i = 0; i < p.length - 1; i++) {
+          const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+          d += ` C${b.x + (c.x - a.x) / 6},${b.y + (c.y - a.y) / 6} ${c.x - (e.x - b.x) / 6},${c.y - (e.y - b.y) / 6} ${c.x},${c.y}`;
+        }
+        return d;
+      }
+      function build() {
+        const W = sec.clientWidth, H = sec.offsetHeight, bw = bee.offsetWidth;
+        if (!W || !steps.length) return;
+        const box = rel(steps[0]);
+        const names = steps.map(s => {          // ancho real del texto (la celda ocupa toda la columna)
+          const rg = document.createRange(); rg.selectNodeContents(s.querySelector('.step-name'));
+          const r = rg.getBoundingClientRect(), b = sec.getBoundingClientRect();
+          return { l: r.left - b.left, r: r.right - b.left };
+        });
+        const descs = steps.map(s => s.querySelector('.step-desc')).filter(d => d.offsetParent).map(rel);
+        let xa, xb;
+        if (W <= 600) {                          // celular: va de un margen al otro, por detrás de los textos
+          xa = box.l + bw * 0.3; xb = box.r - bw * 0.3;
+        } else {                                 // compu: en el espacio libre entre el nombre y la descripción
+          const nr = Math.max(...names.map(n => n.r));
+          const dl = descs.length ? Math.min(...descs.map(d => d.l)) : box.r;
+          xa = nr + bw * 0.9; xb = dl - bw * 0.9;
+          if (xb - xa < bw) { const m = (nr + dl) / 2; xa = m - bw / 2; xb = m + bw / 2; }
+        }
+        const t = rel(title);
+        const p = [{ x: t.l + Math.min(t.w, W * 0.5) * 0.45, y: t.t + t.h * 0.55 }];   // escondida detrás del título
+        steps.forEach((s, i) => { const r = rel(s); p.push({ x: i % 2 ? xa : xb, y: r.t + r.h / 2 }); });
+        const last = rel(steps[steps.length - 1]);
+        p.push({ x: (xa + xb) / 2, y: Math.min(H - bw * 0.6, last.b + (H - last.b) * 0.55) });
+        const d = smooth(p);
+        svg.setAttribute('width', W); svg.setAttribute('height', H);
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        line.setAttribute('d', d); mask.setAttribute('d', d);
+        total = line.getTotalLength();
+        mask.style.strokeDasharray = `${total} ${total}`;
+        pts = [];
+        for (let i = 0; i <= N; i++) { const q = line.getPointAtLength(total * i / N); pts.push({ x: q.x, y: q.y }); }
+        built = true;
+        render();
+        kick();
+      }
+      function at(len) {
+        const f = Math.max(0, Math.min(N, len / total * N)), i = Math.min(N - 1, Math.floor(f)), k = f - i;
+        return { x: pts[i].x + (pts[i + 1].x - pts[i].x) * k, y: pts[i].y + (pts[i + 1].y - pts[i].y) * k };
+      }
+      function targetLen() {                    // la abeja se queda a ~55% de la altura de la pantalla
+        const y = window.innerHeight * 0.55 - sec.getBoundingClientRect().top;
+        if (y <= pts[0].y) return 0;
+        if (y >= pts[N].y) return total;
+        let lo = 0, hi = N;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; (pts[m].y < y ? lo = m : hi = m); }
+        const k = (y - pts[lo].y) / ((pts[hi].y - pts[lo].y) || 1);
+        return (lo + k) / N * total;
+      }
+      function render() {
+        if (!built) return;
+        const p = at(cur), a = at(Math.max(0, cur - 6)), b = at(Math.min(total, cur + 6));
+        const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI - 90;   // la imagen mira hacia abajo
+        const grow = Math.min(1, cur / (total * 0.1));
+        const sc = 0.45 + 0.55 * grow;
+        const bw = bee.offsetWidth, bh = bee.offsetHeight;
+        bee.style.transform = `translate(${p.x - bw / 2}px, ${p.y - bh / 2}px) rotate(${ang}deg) scale(${sc})`;
+        bee.style.opacity = Math.min(1, cur / 24);
+        mask.style.strokeDashoffset = total - cur;
+        const vh = window.innerHeight;
+        steps.forEach(s => {
+          if (!s.classList.contains('fly-pending')) return;
+          const r = s.getBoundingClientRect();
+          const sy = r.top - sec.getBoundingClientRect().top + r.height * 0.25;
+          if (p.y >= sy || r.bottom < vh * 0.15) {          // la abeja llegó (o ya lo pasaste de largo)
+            s.classList.add('fly-shown');
+            s.classList.remove('fly-pending');
+          }
+        });
+      }
+      function tick() {
+        const tgt = targetLen();
+        cur += (tgt - cur) * 0.12;
+        if (Math.abs(tgt - cur) < 0.4) cur = tgt;
+        render();
+        if (cur !== tgt) requestAnimationFrame(tick); else running = false;
+      }
+      let lastSig = '', lastCheck = 0;
+      function kick() {
+        const now = performance.now();
+        if (now - lastCheck > 400) {             // si cambió el diseño (fuentes, ancho), se recalcula la curva
+          lastCheck = now;
+          const d = steps[0].querySelector('.step-desc').getBoundingClientRect();
+          const sig = sec.offsetWidth + '|' + sec.offsetHeight + '|' + Math.round(d.left - sec.getBoundingClientRect().left) + '|' + title.offsetWidth;
+          if (built && sig !== lastSig) { lastSig = sig; build(); return; }
+          lastSig = sig;
+        }
+        if (built && !running) { running = true; requestAnimationFrame(tick); }
+      }
+
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(sec);
+      window.addEventListener('scroll', kick, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(() => build()).observe(sec);
+      window.addEventListener('resize', build);
+      window.addEventListener('load', build);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+      build();
+    })();
   </script>
 </body>
 </html>
