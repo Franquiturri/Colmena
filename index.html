@@ -775,6 +775,14 @@
       opacity: 0.8;
     }
     .clientes-detalle strong { font-weight: 700; opacity: 1; }
+    .clientes-link {
+      color: inherit; font-weight: 700; text-decoration: underline;
+      text-decoration-color: var(--green-neon); text-decoration-thickness: 2px; text-underline-offset: 0.18em;
+      transition: color 0.2s ease;
+    }
+    .clientes-link:hover { color: #b8620f; }
+    .clientes-link:focus-visible { outline: 2px solid var(--green-neon); outline-offset: 3px; border-radius: 2px; }
+    .clientes-link:active { opacity: 0.7; }
     #clientes .section-label { color: var(--green-dark); opacity: 0.7; }
     #clientes .section-title { color: var(--black); }
     #clientes .punto-neon { color: var(--green-neon); }
@@ -1373,7 +1381,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         <p class="cliente-name">ACECC<span> — Escuela Canina de Catástrofe</span></p>
       </li>
     </ul>
-    <p class="clientes-detalle reveal"><strong>ACECC</strong> es una asociación dedicada a la búsqueda y rescate de personas, reconocida por Protección Civil e internacionalmente por la IRO.</p>
+    <p class="clientes-detalle reveal"><strong>ACECC</strong> es una asociación dedicada a la búsqueda y rescate de personas, reconocida por Protección Civil e internacionalmente por la <a class="clientes-link" href="https://www.iro-dogs.org/en/about-us#c552" target="_blank" rel="noopener" aria-label="IRO (se abre en otra pestaña)">IRO</a>.</p>
   </section>
 
   <!-- PROCESO -->
