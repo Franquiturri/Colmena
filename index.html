@@ -836,8 +836,7 @@
       opacity: 0; will-change: transform, opacity;
       filter: drop-shadow(0 10px 14px rgba(20, 6, 2, 0.45));
     }
-    .bee-fly img { display: block; width: 100%; height: auto; transform-origin: 50% 58%; animation: beeBuzz 0.11s ease-in-out infinite alternate; }
-    @keyframes beeBuzz { from { transform: scaleX(1); } to { transform: scaleX(0.93); } }  /* aleteo */
+    .bee-fly img { display: block; width: 100%; height: auto; }  /* abeja quieta, sin aleteo */
     @media (max-width: 600px) { .bee-fly { width: 50px; } }
     /* Los pasos aparecen cuando la abeja llega a su altura */
     .step.fly-pending { opacity: 0; transform: translateX(-48px); }
