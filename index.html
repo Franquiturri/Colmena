@@ -2026,8 +2026,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
         steps.forEach((s, i) => {
           if (!s.classList.contains('fly-pending')) return;
           const r = s.getBoundingClientRect();
-          const sy = r.top - sec.getBoundingClientRect().top + r.height * 0.25;
-          if (p.y >= sy || r.bottom < vh * 0.15) {          // la abeja llegó (o ya lo pasaste de largo)
+          if (r.top < vh * 0.88) {                // aparece apenas asoma por la parte de abajo de la pantalla
             s.classList.add('fly-shown');
             s.classList.remove('fly-pending');
             typeIn(i);
@@ -2054,7 +2053,7 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       }
 
       new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(sec);
-      window.addEventListener('scroll', kick, { passive: true });
+      window.addEventListener('scroll', () => { kick(); render(); }, { passive: true });
       if ('ResizeObserver' in window) new ResizeObserver(() => build()).observe(sec);
       window.addEventListener('resize', build);
       window.addEventListener('load', build);
