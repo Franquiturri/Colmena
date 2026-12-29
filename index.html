@@ -571,6 +571,11 @@
       flex-shrink: 0;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 18px 40px -12px rgba(0, 0, 0, 0.55);
     }
+    /* con el dedo: de costado mueve la cinta, para arriba y abajo sigue moviendo la página */
+    @media (any-pointer: coarse) {
+      .slideshow { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+      .slide { -webkit-touch-callout: none; -webkit-user-drag: none; }
+    }
     /* la cinta tiene las fotos dos veces: al llegar a la mitad vuelve al principio sin que se note */
     @keyframes galeriaLoop {
       from { transform: translateX(0); }
@@ -1321,28 +1326,28 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
   <section id="galeria" aria-label="Campañas de Colmena">
     <div class="slideshow">
       <div class="slide-track">
-        <img class="slide" src="Assets/slideshow/01-celular-instagram.jpg" alt="Publicación de Colmena en Instagram vista en un celular" decoding="async" />
-        <img class="slide" src="Assets/slideshow/02-edificio-mural.jpg" alt="Mural pintado en un edificio: Creamos el impacto como el factor principal en nuestras campañas" decoding="async" />
         <img class="slide" src="Assets/slideshow/03-parada-colectivo.jpg" alt="Afiche de Colmena en una parada de colectivo sobre Av. del Libertador" decoding="async" />
-        <img class="slide" src="Assets/slideshow/04-afiches-calle.jpg" alt="Afiches de Colmena pegados en una columna de la calle" decoding="async" />
+        <img class="slide" src="Assets/slideshow/11-pintada-vereda.jpg" alt="Pintada de Colmena en una vereda: Tu fechita publicada de una forma tan única como vos" decoding="async" />
+        <img class="slide" src="Assets/slideshow/10-flyer-colmena.jpg" alt="Flyer de Colmena: Campañas presentes en todo momento. De la idea a la calle" decoding="async" />
+        <img class="slide" src="Assets/slideshow/07-pasacalle.jpg" alt="Pasacalle: Expandimos tu marca de la forma más única posible" decoding="async" />
+        <img class="slide" src="Assets/slideshow/02-edificio-mural.jpg" alt="Mural pintado en un edificio: Creamos el impacto como el factor principal en nuestras campañas" decoding="async" />
         <img class="slide" src="Assets/slideshow/05-cartel-vereda.jpg" alt="Cartel de vereda: Una buena idea nunca pasa de largo" decoding="async" />
         <img class="slide" src="Assets/slideshow/06-mural-pixel.jpg" alt="Mural con abeja pixelada: No solo creamos presencia, creamos constancia" decoding="async" />
-        <img class="slide" src="Assets/slideshow/07-pasacalle.jpg" alt="Pasacalle: Expandimos tu marca de la forma más única posible" decoding="async" />
-        <img class="slide" src="Assets/slideshow/08-valla-obra.jpg" alt="Valla de obra con abeja: Estamos para ayudarte a construir tu marca" decoding="async" />
         <img class="slide" src="Assets/slideshow/09-volantes-colmena.jpg" alt="Volantes de Colmena con tiras para arrancar: Hola, marca. Tomá uno" decoding="async" />
-        <img class="slide" src="Assets/slideshow/10-flyer-colmena.jpg" alt="Flyer de Colmena: Campañas presentes en todo momento. De la idea a la calle" decoding="async" />
-        <img class="slide" src="Assets/slideshow/11-pintada-vereda.jpg" alt="Pintada de Colmena en una vereda: Tu fechita publicada de una forma tan única como vos" decoding="async" />
-        <img class="slide" src="Assets/slideshow/01-celular-instagram.jpg" alt="" aria-hidden="true" decoding="async" />
-        <img class="slide" src="Assets/slideshow/02-edificio-mural.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img class="slide" src="Assets/slideshow/08-valla-obra.jpg" alt="Valla de obra con abeja: Estamos para ayudarte a construir tu marca" decoding="async" />
+        <img class="slide" src="Assets/slideshow/04-afiches-calle.jpg" alt="Afiches de Colmena pegados en una columna de la calle" decoding="async" />
+        <img class="slide" src="Assets/slideshow/01-celular-instagram.jpg" alt="Publicación de Colmena en Instagram vista en un celular" decoding="async" />
         <img class="slide" src="Assets/slideshow/03-parada-colectivo.jpg" alt="" aria-hidden="true" decoding="async" />
-        <img class="slide" src="Assets/slideshow/04-afiches-calle.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img class="slide" src="Assets/slideshow/11-pintada-vereda.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img class="slide" src="Assets/slideshow/10-flyer-colmena.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img class="slide" src="Assets/slideshow/07-pasacalle.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img class="slide" src="Assets/slideshow/02-edificio-mural.jpg" alt="" aria-hidden="true" decoding="async" />
         <img class="slide" src="Assets/slideshow/05-cartel-vereda.jpg" alt="" aria-hidden="true" decoding="async" />
         <img class="slide" src="Assets/slideshow/06-mural-pixel.jpg" alt="" aria-hidden="true" decoding="async" />
-        <img class="slide" src="Assets/slideshow/07-pasacalle.jpg" alt="" aria-hidden="true" decoding="async" />
-        <img class="slide" src="Assets/slideshow/08-valla-obra.jpg" alt="" aria-hidden="true" decoding="async" />
         <img class="slide" src="Assets/slideshow/09-volantes-colmena.jpg" alt="" aria-hidden="true" decoding="async" />
-        <img class="slide" src="Assets/slideshow/10-flyer-colmena.jpg" alt="" aria-hidden="true" decoding="async" />
-        <img class="slide" src="Assets/slideshow/11-pintada-vereda.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img class="slide" src="Assets/slideshow/08-valla-obra.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img class="slide" src="Assets/slideshow/04-afiches-calle.jpg" alt="" aria-hidden="true" decoding="async" />
+        <img class="slide" src="Assets/slideshow/01-celular-instagram.jpg" alt="" aria-hidden="true" decoding="async" />
       </div>
     </div>
   </section>
@@ -2061,6 +2066,74 @@ Estrategias full funnel que combinan performance digital, branding y presencia c
       window.addEventListener('load', build);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
       build();
+    })();
+  </script>
+  <script>
+    /* ── GALERÍA: MOVER LA CINTA CON EL DEDO (solo táctil) ──
+       Al tocarla se frena y sigue al dedo; al soltarla sigue sola para el lado en que la empujaste. */
+    (() => {
+      const box = document.querySelector('.slideshow');
+      const track = box && box.querySelector('.slide-track');
+      if (!track || !track.getAnimations || !window.PointerEvent) return;
+
+      let anim = null, id = null, lastX = 0, startX = 0, moved = false, dir = 1, samples = [], raf = 0;
+
+      const loopMs = () => anim.effect.getComputedTiming().duration;
+      const loopPx = () => (track.scrollWidth + parseFloat(getComputedStyle(track).columnGap || 0)) / 2;
+
+      // corre la cinta "dx" píxeles (positivo = a la derecha), sin fin para los dos lados
+      function shift(dx) {
+        const d = loopMs();
+        const t = (((anim.currentTime - dx / loopPx() * d) % d) + d) % d;
+        anim.currentTime = t + d * 1000;       // lejos del cero, para poder ir también hacia atrás
+      }
+      function resume() {
+        anim.playbackRate = dir;
+        anim.play();
+      }
+      // envión al soltar: arranca a la velocidad del dedo y frena de a poco hasta el paso normal
+      function glide(v) {
+        const cruise = -dir * loopPx() / loopMs();
+        let prev = performance.now();
+        const step = now => {
+          const dt = Math.min(now - prev, 40); prev = now;
+          v = cruise + (v - cruise) * Math.exp(-dt / 325);
+          shift(v * dt);
+          if (Math.abs(v - cruise) > 0.02) raf = requestAnimationFrame(step); else resume();
+        };
+        raf = requestAnimationFrame(step);
+      }
+
+      box.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'touch' || id !== null) return;
+        anim = track.getAnimations()[0];
+        if (!anim) return;
+        cancelAnimationFrame(raf);
+        id = e.pointerId; startX = lastX = e.clientX; moved = false;
+        samples = [{ x: e.clientX, t: e.timeStamp }];
+        anim.pause();
+        shift(0);
+      });
+      window.addEventListener('pointermove', e => {
+        if (e.pointerId !== id) return;
+        if (!moved && Math.abs(e.clientX - startX) > 6) { moved = true; lastX = e.clientX; }
+        if (moved) { shift(e.clientX - lastX); lastX = e.clientX; }
+        samples.push({ x: e.clientX, t: e.timeStamp });
+        while (samples.length > 2 && e.timeStamp - samples[0].t > 100) samples.shift();
+      }, { passive: true });
+      function end(e) {
+        if (e.pointerId !== id) return;
+        id = null;
+        if (!moved) { resume(); return; }
+        const a = samples[0], b = samples[samples.length - 1];
+        const still = e.timeStamp - b.t > 80;   // frenó el dedo antes de soltar: sin envión
+        const v = still ? 0 : Math.max(-3, Math.min(3, (b.x - a.x) / Math.max(1, b.t - a.t)));
+        const way = Math.abs(v) > 0.05 ? v : e.type === 'pointerup' ? b.x - startX : 0;
+        if (way) dir = way < 0 ? 1 : -1;
+        glide(v);
+      }
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
     })();
   </script>
 </body>
